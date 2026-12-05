@@ -1,0 +1,214 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camera extrinsics &mdash; INDUS-AD documentation  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/indus-docs.css?v=85fd2633" />
+
+  
+    <link rel="canonical" href="https://indusad.gagandeepreehal.com/docs/CAMERA_EXTRINSICS.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=7f41d439"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Third-party annotation notices" href="THIRD_PARTY_NOTICES.html" />
+    <link rel="prev" title="Intrinsic Parameters" href="CAMERA_INTRINSICS.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            INDUS-AD documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<p class="indus-site-link"><a href="../">INDUS-AD website</a></p>
+
+              <p class="caption" role="heading"><span class="caption-text">Data distributions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html">Distribution charts and methods</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Datasets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad.html">INDUS-AD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-monocam.html">INDUS-AD Monocam</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-sample.html">INDUS-AD Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-3d.html">INDUS-AD 3D</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Technical reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="DATASET_SCHEMA.html">Dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MONOCAM_DATASET_SCHEMA.html">Monocam dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SAMPLE_DATASET_SCHEMA.html">Sample dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LIDAR_DATASET_SCHEMA.html">3D dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TABLE_COLUMN_DICTIONARY.html">Column dictionary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SENSOR_AND_TIMING_CONVENTIONS.html">Sensor and timing conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SENSOR_MOUNTING_GEOMETRY.html">Sensor mounting geometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CAMERA_INTRINSICS.html">Camera intrinsics</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Camera extrinsics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#added-struct">Added struct</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="THIRD_PARTY_NOTICES.html">Third-party notices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DATASET_PRIVACY_AND_TAKEDOWN.html">Privacy and takedown</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Devkit</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="devkit-quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devkit-troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devkit-annotation-coverage.html">Annotation coverage and exact joins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEVKIT_TIMING_POLICY.html">Timing and trimming policy</a></li>
+</ul>
+
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">INDUS-AD documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Camera extrinsics</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="camera-extrinsics">
+<h1>Camera extrinsics<a class="headerlink" href="#camera-extrinsics" title="Link to this heading"></a></h1>
+<p>Camera centres are in millimetres. The rig axes are X left, Y forward, and Z up. Positive yaw turns right. The tilted front camera points <strong>+4° downward</strong>.</p>
+<p>The rig-frame origin is 1546 mm below the front camera centre. <code class="docutils literal notranslate"><span class="pre">front_reference</span></code> has the same axes as the rig frame, with its origin at the front camera centre. It is not an optical frame. Translation is camera centre in the named parent frame, not the world-to-camera projection translation <code class="docutils literal notranslate"><span class="pre">-R</span> <span class="pre">C</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Camera</p></th>
+<th class="head text-right"><p>Z yaw right (deg)</p></th>
+<th class="head text-right"><p>X tilt down (deg)</p></th>
+<th class="head"><p>Rig centre (mm)</p></th>
+<th class="head"><p>Front-reference centre (mm)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>cam_front</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>0</p></td>
+<td><p>[0,0,1546]</p></td>
+<td><p>[0,0,0]</p></td>
+</tr>
+<tr class="row-odd"><td><p>cam_front_right</p></td>
+<td class="text-right"><p>62.5</p></td>
+<td class="text-right"><p>0</p></td>
+<td><p>[-651,-50,1546]</p></td>
+<td><p>[-651,-50,0]</p></td>
+</tr>
+<tr class="row-even"><td><p>cam_front_left</p></td>
+<td class="text-right"><p>-62.5</p></td>
+<td class="text-right"><p>0</p></td>
+<td><p>[651,-50,1546]</p></td>
+<td><p>[651,-50,0]</p></td>
+</tr>
+<tr class="row-odd"><td><p>cam_front_tilted</p></td>
+<td class="text-right"><p>0</p></td>
+<td class="text-right"><p>4</p></td>
+<td><p>[0,0,1500]</p></td>
+<td><p>[0,0,-46]</p></td>
+</tr>
+<tr class="row-even"><td><p>cam_rear</p></td>
+<td class="text-right"><p>180</p></td>
+<td class="text-right"><p>0</p></td>
+<td><p>[0,-2133,1546]</p></td>
+<td><p>[0,-2133,0]</p></td>
+</tr>
+<tr class="row-odd"><td><p>cam_rear_left</p></td>
+<td class="text-right"><p>-117.5</p></td>
+<td class="text-right"><p>0</p></td>
+<td><p>[651,-90,1546]</p></td>
+<td><p>[651,-90,0]</p></td>
+</tr>
+<tr class="row-even"><td><p>cam_rear_right</p></td>
+<td class="text-right"><p>117.5</p></td>
+<td class="text-right"><p>0</p></td>
+<td><p>[-651,-90,1546]</p></td>
+<td><p>[-651,-90,0]</p></td>
+</tr>
+</tbody>
+</table>
+<p>The X-left/Y-forward/Z-up axes form a <strong>left-handed</strong> frame. The camera mount frame uses the same local axis convention, Y along the viewing direction. Its matrix is defined numerically as <code class="docutils literal notranslate"><span class="pre">Rz(yaw_right)</span> <span class="pre">&#64;</span> <span class="pre">Rx(-tilt_down)</span></code> using the conventional sine/cosine matrix formulas. This explicitly makes positive yaw turn Y toward negative X (right), and positive tilt turn Y toward negative Z (down). The signed mounting angles are not an unspecified Rodrigues rotation vector or a generic Euler triple.</p>
+<p>The optical frame uses X right / Y down / Z forward. Its optical-to-mount basis matrix is <code class="docutils literal notranslate"><span class="pre">B</span> <span class="pre">=</span> <span class="pre">[[-1,0,0],[0,0,1],[0,-1,0]]</span></code>. Thus <code class="docutils literal notranslate"><span class="pre">T_parent_from_camera_optical</span> <span class="pre">=</span> <span class="pre">T_parent_from_camera_mount</span> <span class="pre">&#64;</span> <span class="pre">diag(B,1)</span></code>. Optical/rig conversion changes handedness, so its 3×3 block has determinant <strong>−1</strong>. Do not convert that block directly to a unit quaternion or force determinant +1. Mount-to-rig blocks have determinant +1.</p>
+<p>All 4×4 matrices are fixed-size float64 lists of 16 values, row-major, for homogeneous column vectors: <code class="docutils literal notranslate"><span class="pre">p_destination</span> <span class="pre">=</span> <span class="pre">T_destination_from_source</span> <span class="pre">&#64;</span> <span class="pre">p_source</span></code>. Matrix translations are millimetres. For metre-valued points, divide only the translation column by 1000. The front-reference-from-front-mount matrix is identity; the front-reference-from-front-optical matrix is the optical basis conversion.</p>
+<section id="added-struct">
+<h2>Added struct<a class="headerlink" href="#added-struct" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">calibrated_extrinsics</span></code> contains:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">calibration_id</span></code>, <code class="docutils literal notranslate"><span class="pre">camera_name</span></code>, <code class="docutils literal notranslate"><span class="pre">provenance</span></code>, <code class="docutils literal notranslate"><span class="pre">rig_axes</span></code>, <code class="docutils literal notranslate"><span class="pre">optical_axes</span></code>, <code class="docutils literal notranslate"><span class="pre">translation_unit</span></code>, <code class="docutils literal notranslate"><span class="pre">angle_unit</span></code>: strings.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">yaw_right_deg</span></code>, <code class="docutils literal notranslate"><span class="pre">tilt_down_deg</span></code>: float64.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">camera_center_rig_mm</span></code>, <code class="docutils literal notranslate"><span class="pre">camera_center_front_reference_mm</span></code>: fixed-size float64[3].</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">T_rig_from_camera_mount</span></code>, <code class="docutils literal notranslate"><span class="pre">T_front_reference_from_camera_mount</span></code>, <code class="docutils literal notranslate"><span class="pre">T_rig_from_camera_optical</span></code>, <code class="docutils literal notranslate"><span class="pre">T_front_reference_from_camera_optical</span></code>, <code class="docutils literal notranslate"><span class="pre">T_camera_optical_from_front_reference</span></code>: fixed-size float64[16].</p></li>
+</ul>
+<p>Camera identity is parsed from the explicit calibration <code class="docutils literal notranslate"><span class="pre">key</span></code> prefix before <code class="docutils literal notranslate"><span class="pre">:</span></code>, and checked against the seven names. No array order or camera index is assumed. Each existing calibration row receives the same owner-supplied mounting model for its named camera. Absent cameras receive no invented calibration events. The seven-camera catalog describes the mounting model, not availability in a recording.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="CAMERA_INTRINSICS.html" class="btn btn-neutral float-left" title="Intrinsic Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="THIRD_PARTY_NOTICES.html" class="btn btn-neutral float-right" title="Third-party annotation notices" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

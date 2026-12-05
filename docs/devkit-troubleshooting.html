@@ -1,0 +1,199 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Troubleshooting &mdash; INDUS-AD documentation  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/indus-docs.css?v=85fd2633" />
+
+  
+    <link rel="canonical" href="https://indusad.gagandeepreehal.com/docs/devkit-troubleshooting.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=7f41d439"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Annotation coverage and exact joins" href="devkit-annotation-coverage.html" />
+    <link rel="prev" title="INDUS-AD devkit quickstart" href="devkit-quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            INDUS-AD documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<p class="indus-site-link"><a href="../">INDUS-AD website</a></p>
+
+              <p class="caption" role="heading"><span class="caption-text">Data distributions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html">Distribution charts and methods</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Datasets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad.html">INDUS-AD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-monocam.html">INDUS-AD Monocam</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-sample.html">INDUS-AD Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-3d.html">INDUS-AD 3D</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Technical reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="DATASET_SCHEMA.html">Dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MONOCAM_DATASET_SCHEMA.html">Monocam dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SAMPLE_DATASET_SCHEMA.html">Sample dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LIDAR_DATASET_SCHEMA.html">3D dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TABLE_COLUMN_DICTIONARY.html">Column dictionary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SENSOR_AND_TIMING_CONVENTIONS.html">Sensor and timing conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SENSOR_MOUNTING_GEOMETRY.html">Sensor mounting geometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CAMERA_INTRINSICS.html">Camera intrinsics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CAMERA_EXTRINSICS.html">Camera extrinsics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="THIRD_PARTY_NOTICES.html">Third-party notices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DATASET_PRIVACY_AND_TAKEDOWN.html">Privacy and takedown</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Devkit</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="devkit-quickstart.html">Quickstart</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Troubleshooting</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#access-denied-or-gated-repository">Access denied or gated repository</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#python-or-numpy-installation-failures">Python or NumPy installation failures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#no-scenes-selected">No scenes selected</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#source-timing-or-gnss-parsing-fails">Source timing or GNSS parsing fails</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#few-or-no-labels-after-frame-selection">Few or no labels after frame selection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#disk-space-or-download-failures">Disk space or download failures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#external-drives">External drives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sharing-a-reproducible-report">Sharing a reproducible report</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="devkit-annotation-coverage.html">Annotation coverage and exact joins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEVKIT_TIMING_POLICY.html">Timing and trimming policy</a></li>
+</ul>
+
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">INDUS-AD documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Troubleshooting</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="troubleshooting">
+<h1>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h1>
+<section id="access-denied-or-gated-repository">
+<h2>Access denied or gated repository<a class="headerlink" href="#access-denied-or-gated-repository" title="Link to this heading"></a></h2>
+<p>Request access on the dataset’s Hugging Face page. Once approved, run
+<code class="docutils literal notranslate"><span class="pre">hf</span> <span class="pre">auth</span> <span class="pre">login</span></code> with the approved account. Keep access tokens out of issues
+and configuration files.</p>
+</section>
+<section id="python-or-numpy-installation-failures">
+<h2>Python or NumPy installation failures<a class="headerlink" href="#python-or-numpy-installation-failures" title="Link to this heading"></a></h2>
+<p>Use Python 3.12 on Linux or macOS in a fresh virtual environment. Python 3.13
+and 3.14 are unsupported. The official nuScenes loader requires NumPy below 2;
+do not bypass its dependency requirements or disable the format check.</p>
+</section>
+<section id="no-scenes-selected">
+<h2>No scenes selected<a class="headerlink" href="#no-scenes-selected" title="Link to this heading"></a></h2>
+<p>Start from the current release’s <code class="docutils literal notranslate"><span class="pre">examples/indus_ad_v21_config.json</span></code> and its
+annotation companion. Scenario rules need a positive quota; an empty rules
+list does not select scenes. Check selection and validity reports before
+changing quality thresholds. A <code class="docutils literal notranslate"><span class="pre">train</span></code> storage label is not a benchmark split.</p>
+</section>
+<section id="source-timing-or-gnss-parsing-fails">
+<h2>Source timing or GNSS parsing fails<a class="headerlink" href="#source-timing-or-gnss-parsing-fails" title="Link to this heading"></a></h2>
+<p>Use the configured camera and GNSS time fields and preserve local ENU origins. Invalid timed GNSS fixes block interpolation. Untimed invalid rows create gaps that can be trimmed or skipped. Missing fields on valid fixes, changing origins or malformed times cause errors. See <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DEVKIT_TIMING_POLICY.html">timing and trimming</a>.</p>
+</section>
+<section id="few-or-no-labels-after-frame-selection">
+<h2>Few or no labels after frame selection<a class="headerlink" href="#few-or-no-labels-after-frame-selection" title="Link to this heading"></a></h2>
+<p>Pseudo-labels are sparse and vary by camera. Frame downsampling can omit every
+labeled frame in a recording. Inspect <code class="docutils literal notranslate"><span class="pre">join_audit</span></code> and the annotation coverage
+report. Missing labels are not negative ground truth. Dense archives are not
+downloaded unless explicitly requested.</p>
+</section>
+<section id="disk-space-or-download-failures">
+<h2>Disk space or download failures<a class="headerlink" href="#disk-space-or-download-failures" title="Link to this heading"></a></h2>
+<p>Begin with the one-recording example. Keep at least the documented working
+budget plus space for the Python environment; larger selections need more.
+Reuse a verified cache at its recorded source revision. Do not edit cache
+receipts to pretend that a file was fetched from another revision. Retry
+transient download failures after checking access and connectivity.</p>
+</section>
+<section id="external-drives">
+<h2>External drives<a class="headerlink" href="#external-drives" title="Link to this heading"></a></h2>
+<p>Keep the image and work cache on a native filesystem such as APFS on macOS. The <code class="docutils literal notranslate"><span class="pre">BuildRuntime</span></code> cache-location hook lets you keep source downloads on an attached drive and the image cache on a native filesystem.</p>
+</section>
+<section id="sharing-a-reproducible-report">
+<h2>Sharing a reproducible report<a class="headerlink" href="#sharing-a-reproducible-report" title="Link to this heading"></a></h2>
+<p>Include the devkit release, source revision, date-free recording IDs, Python
+and operating-system versions, a minimal config and relevant error. Keep
+credentials, precise locations and privacy concerns out of public issues.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="devkit-quickstart.html" class="btn btn-neutral float-left" title="INDUS-AD devkit quickstart" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="devkit-annotation-coverage.html" class="btn btn-neutral float-right" title="Annotation coverage and exact joins" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,5 @@
+gnss_quality,image_quality,windows,recordings
+degraded,nominal,22,13
+good,nominal,748,83
+poor,nominal,4,3
+unknown,nominal,289,28

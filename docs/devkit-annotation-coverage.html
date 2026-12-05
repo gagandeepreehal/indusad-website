@@ -1,0 +1,264 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Annotation coverage and exact joins &mdash; INDUS-AD documentation  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/indus-docs.css?v=85fd2633" />
+
+  
+    <link rel="canonical" href="https://indusad.gagandeepreehal.com/docs/devkit-annotation-coverage.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=7f41d439"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Camera and GNSS timing and trimming" href="DEVKIT_TIMING_POLICY.html" />
+    <link rel="prev" title="Troubleshooting" href="devkit-troubleshooting.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            INDUS-AD documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<p class="indus-site-link"><a href="../">INDUS-AD website</a></p>
+
+              <p class="caption" role="heading"><span class="caption-text">Data distributions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html">Distribution charts and methods</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Datasets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad.html">INDUS-AD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-monocam.html">INDUS-AD Monocam</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-sample.html">INDUS-AD Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-3d.html">INDUS-AD 3D</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Technical reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="DATASET_SCHEMA.html">Dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MONOCAM_DATASET_SCHEMA.html">Monocam dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SAMPLE_DATASET_SCHEMA.html">Sample dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LIDAR_DATASET_SCHEMA.html">3D dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TABLE_COLUMN_DICTIONARY.html">Column dictionary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SENSOR_AND_TIMING_CONVENTIONS.html">Sensor and timing conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SENSOR_MOUNTING_GEOMETRY.html">Sensor mounting geometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CAMERA_INTRINSICS.html">Camera intrinsics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CAMERA_EXTRINSICS.html">Camera extrinsics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="THIRD_PARTY_NOTICES.html">Third-party notices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DATASET_PRIVACY_AND_TAKEDOWN.html">Privacy and takedown</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Devkit</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="devkit-quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devkit-troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Annotation coverage and exact joins</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#reproduce-the-source-coverage-audit">Reproduce the source coverage audit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#read-a-real-source-label">Read a real source label</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#coverage-after-building-a-subset">Coverage after building a subset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#current-integrated-timing-and-trimming-policy">Current integrated timing and trimming policy</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="DEVKIT_TIMING_POLICY.html">Timing and trimming policy</a></li>
+</ul>
+
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">INDUS-AD documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Annotation coverage and exact joins</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="annotation-coverage-and-exact-joins">
+<h1>Annotation coverage and exact joins<a class="headerlink" href="#annotation-coverage-and-exact-joins" title="Link to this heading"></a></h1>
+<p>The main release has 34,306 sampled frame labels across 3,169 of 9,927 video streams. Check available labels for the selected camera and recording, then join on exact frame keys. See the <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/blob/main/collateral/annotation-coverage.csv">per-stream coverage table</a>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Camera</p></th>
+<th class="head text-right"><p>Video streams</p></th>
+<th class="head text-right"><p>Streams with labels</p></th>
+<th class="head text-right"><p>Label rows</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Front</p></td>
+<td class="text-right"><p>1,469</p></td>
+<td class="text-right"><p>1,469</p></td>
+<td class="text-right"><p>31,434</p></td>
+</tr>
+<tr class="row-odd"><td><p>Front left</p></td>
+<td class="text-right"><p>1,469</p></td>
+<td class="text-right"><p>295</p></td>
+<td class="text-right"><p>497</p></td>
+</tr>
+<tr class="row-even"><td><p>Front right</p></td>
+<td class="text-right"><p>1,469</p></td>
+<td class="text-right"><p>295</p></td>
+<td class="text-right"><p>497</p></td>
+</tr>
+<tr class="row-odd"><td><p>Front tilted</p></td>
+<td class="text-right"><p>1,113</p></td>
+<td class="text-right"><p>225</p></td>
+<td class="text-right"><p>387</p></td>
+</tr>
+<tr class="row-even"><td><p>Rear</p></td>
+<td class="text-right"><p>1,469</p></td>
+<td class="text-right"><p>295</p></td>
+<td class="text-right"><p>497</p></td>
+</tr>
+<tr class="row-odd"><td><p>Rear left</p></td>
+<td class="text-right"><p>1,469</p></td>
+<td class="text-right"><p>295</p></td>
+<td class="text-right"><p>497</p></td>
+</tr>
+<tr class="row-even"><td><p>Rear right</p></td>
+<td class="text-right"><p>1,469</p></td>
+<td class="text-right"><p>295</p></td>
+<td class="text-right"><p>497</p></td>
+</tr>
+</tbody>
+</table>
+<section id="reproduce-the-source-coverage-audit">
+<h2>Reproduce the source coverage audit<a class="headerlink" href="#reproduce-the-source-coverage-audit" title="Link to this heading"></a></h2>
+<p>After installing the devkit and authenticating with an approved Hugging Face account:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>tools/audit_indus_ad_coverage.py<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--repo-id<span class="w"> </span>gagandeepreehal/indus-ad<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--revision<span class="w"> </span>main<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--cache-dir<span class="w"> </span>var/coverage-cache<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-dir<span class="w"> </span>var/coverage-report
+</pre></div>
+</div>
+<p>The output directory must be absent. The command verifies controls and writes
+<code class="docutils literal notranslate"><span class="pre">annotation-coverage.csv</span></code> (one row per available recording-camera stream) and
+<code class="docutils literal notranslate"><span class="pre">annotation-coverage.json</span></code> (summary, checks and input hashes). It does not acquire
+videos, recording-level sensor tables, or dense archives.</p>
+</section>
+<section id="read-a-real-source-label">
+<h2>Read a real source label<a class="headerlink" href="#read-a-real-source-label" title="Link to this heading"></a></h2>
+<p>This example reads the sampled-label table directly, independently of export
+sampling. It requires accepted gated access and reads the current release:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pyarrow.parquet</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pq</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">huggingface_hub</span><span class="w"> </span><span class="kn">import</span> <span class="n">hf_hub_download</span>
+
+<span class="n">path</span> <span class="o">=</span> <span class="n">hf_hub_download</span><span class="p">(</span>
+    <span class="n">repo_id</span><span class="o">=</span><span class="s2">"gagandeepreehal/indus-ad"</span><span class="p">,</span>
+    <span class="n">repo_type</span><span class="o">=</span><span class="s2">"dataset"</span><span class="p">,</span>
+    <span class="n">revision</span><span class="o">=</span><span class="s2">"main"</span><span class="p">,</span>
+    <span class="n">filename</span><span class="o">=</span><span class="s2">"data/viewer/camera-annotations/part-00000.parquet"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="n">pq</span><span class="o">.</span><span class="n">ParquetFile</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">to_pylist</span><span class="p">()</span>
+<span class="n">row</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">item</span><span class="p">[</span><span class="s2">"camera_name"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"cam_front"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">({</span><span class="n">key</span><span class="p">:</span> <span class="n">row</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span>
+    <span class="s2">"recording_id"</span><span class="p">,</span> <span class="s2">"camera_name"</span><span class="p">,</span> <span class="s2">"frame_id"</span><span class="p">,</span> <span class="s2">"frame_index"</span><span class="p">,</span>
+    <span class="s2">"recording_offset_ns"</span><span class="p">,</span> <span class="s2">"weather_label"</span><span class="p">,</span> <span class="s2">"depth_p50"</span><span class="p">,</span>
+<span class="p">)})</span>
+</pre></div>
+</div>
+</section>
+<section id="coverage-after-building-a-subset">
+<h2>Coverage after building a subset<a class="headerlink" href="#coverage-after-building-a-subset" title="Link to this heading"></a></h2>
+<p>The devkit joins labels to <strong>actual selected camera frames</strong> using exact recording,
+camera and recording-relative timestamp identity. A 2 FPS grid does not guarantee
+retention of the source’s sparse labeled frames. Labels are not assigned to a
+nearby frame or interpolated. Empty label results can therefore be correct even
+when the source recording has annotations.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">dataset_devkit</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
+
+<span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="p">(</span><span class="s2">"DATASET"</span><span class="p">)</span>
+<span class="n">contract</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">indus_ad_contract</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">contract</span><span class="p">[</span><span class="s2">"join_audit"</span><span class="p">])</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">camera_annotations</span><span class="p">(</span><span class="n">camera_name</span><span class="o">=</span><span class="s2">"cam_front"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Joined front-camera labels:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">labels</span><span class="p">))</span>
+<span class="k">if</span> <span class="n">labels</span><span class="p">:</span>
+    <span class="n">label</span> <span class="o">=</span> <span class="n">labels</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">label</span><span class="o">.</span><span class="n">frame_id</span><span class="p">,</span> <span class="n">label</span><span class="o">.</span><span class="n">annotation</span><span class="o">.</span><span class="n">weather</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">dataset</span><span class="o">.</span><span class="n">dense_asset</span><span class="p">(</span><span class="n">label</span><span class="o">.</span><span class="n">frame_id</span><span class="p">,</span> <span class="s2">"semantic"</span><span class="p">))</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"No front-camera labels matched the selected frames; inspect join_audit."</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The contract records available/joined camera labels and dense references for each
+selected recording. Inspect those counts before using an export as supervision.
+Dense assets default to <code class="docutils literal notranslate"><span class="pre">none</span></code>; their export rows retain references, while
+<code class="docutils literal notranslate"><span class="pre">selected_frames</span></code> acquires and validates the relevant archives before export.
+Selecting one member can require downloading its entire archive. Keep that opt-in
+separate from the bounded camera-video quickstart.</p>
+</section>
+<section id="current-integrated-timing-and-trimming-policy">
+<h2>Current integrated timing and trimming policy<a class="headerlink" href="#current-integrated-timing-and-trimming-policy" title="Link to this heading"></a></h2>
+<p>See <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DEVKIT_TIMING_POLICY.html">camera and GNSS timing</a> for clocks and gap handling.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="devkit-troubleshooting.html" class="btn btn-neutral float-left" title="Troubleshooting" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="DEVKIT_TIMING_POLICY.html" class="btn btn-neutral float-right" title="Camera and GNSS timing and trimming" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

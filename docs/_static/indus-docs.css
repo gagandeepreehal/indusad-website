@@ -1,0 +1,19 @@
+.wy-side-nav-search, .wy-nav-top {
+  background: #116b67;
+}
+.indus-site-link {
+  margin: 0;
+}
+.indus-site-link a {
+  color: #e0f2ef;
+}
+.wy-nav-content {
+  max-width: 1100px;
+}
+.rst-content .toctree-wrapper > .caption {
+  display: none;
+}
+.rst-content .wy-table-responsive table td,
+.rst-content .wy-table-responsive table th {
+  white-space: normal;
+}

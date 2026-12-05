@@ -1,0 +1,293 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INDUS-AD 3D: LiDAR companion to INDUS-AD &mdash; INDUS-AD documentation  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/indus-docs.css?v=85fd2633" />
+
+  
+    <link rel="canonical" href="https://indusad.gagandeepreehal.com/docs/indus-ad-3d.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=7f41d439"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Dataset schema and annotation coverage" href="DATASET_SCHEMA.html" />
+    <link rel="prev" title="INDUS-AD Sample" href="indus-ad-sample.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            INDUS-AD documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<p class="indus-site-link"><a href="../">INDUS-AD website</a></p>
+
+              <p class="caption" role="heading"><span class="caption-text">Data distributions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html">Distribution charts and methods</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Datasets</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="indus-ad.html">INDUS-AD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-monocam.html">INDUS-AD Monocam</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-sample.html">INDUS-AD Sample</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">INDUS-AD 3D</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#example-scan-and-camera-frame">Example scan and camera frame</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#at-a-glance">At a glance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scan-metadata">Scan metadata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#use-alongside-indus-ad">Use alongside INDUS-AD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dataset-files-and-reproducibility">Dataset files and reproducibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dataset-viewer">Dataset Viewer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#access-and-license">Access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#limitations-and-responsible-use">Limitations and responsible use</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#license">License</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#citation">Citation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#authorship-and-maintenance">Authorship and maintenance</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Technical reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="DATASET_SCHEMA.html">Dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MONOCAM_DATASET_SCHEMA.html">Monocam dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SAMPLE_DATASET_SCHEMA.html">Sample dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LIDAR_DATASET_SCHEMA.html">3D dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TABLE_COLUMN_DICTIONARY.html">Column dictionary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SENSOR_AND_TIMING_CONVENTIONS.html">Sensor and timing conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SENSOR_MOUNTING_GEOMETRY.html">Sensor mounting geometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CAMERA_INTRINSICS.html">Camera intrinsics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CAMERA_EXTRINSICS.html">Camera extrinsics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="THIRD_PARTY_NOTICES.html">Third-party notices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DATASET_PRIVACY_AND_TAKEDOWN.html">Privacy and takedown</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Devkit</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="devkit-quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devkit-troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devkit-annotation-coverage.html">Annotation coverage and exact joins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEVKIT_TIMING_POLICY.html">Timing and trimming policy</a></li>
+</ul>
+
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">INDUS-AD documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">INDUS-AD 3D: LiDAR companion to INDUS-AD</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="indus-ad-3d-lidar-companion-to-indus-ad">
+<h1>INDUS-AD 3D: LiDAR companion to INDUS-AD<a class="headerlink" href="#indus-ad-3d-lidar-companion-to-indus-ad" title="Link to this heading"></a></h1>
+<p>INDUS-AD 3D contains <strong>76,052 indexed LiDAR scans from eight shared recordings</strong>, with 31 payload TAR shards and approximately <strong>29.61 GB of published data</strong>.</p>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/docs/indus-ad.html">INDUS-AD</a> is the main multi-camera release. <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/indus-ad-monocam.html">INDUS-AD Monocam</a> adds single-camera recordings, and <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/indus-ad-3d.html">INDUS-AD 3D</a> adds LiDAR scans for eight recordings already in the main release. See the <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/indus-ad.html#release-breakdown">combined three-release figures</a>.</p>
+<p><img alt="Seven-camera rig and Ouster OS1-128 LiDAR mounting diagram." src="https://huggingface.co/datasets/gagandeepreehal/indus-ad-assets/resolve/0b23b5eae4a7031ebc2a33b3bf3ebdc7b3fbf3af/assets/car_seven_cameras_lidar_corrected.png" /></p>
+<p><em>Mounting schematic. <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-assets/blob/main/assets/3d/indus-ad-3d-hero.png">Open the paired camera and LiDAR preview on Hugging Face</a>.</em></p>
+<section id="example-scan-and-camera-frame">
+<h2>Example scan and camera frame<a class="headerlink" href="#example-scan-and-camera-frame" title="Link to this heading"></a></h2>
+<p><img alt="LiDAR scan shown in perspective and bird’s-eye view." src="https://huggingface.co/datasets/gagandeepreehal/indus-ad-assets/resolve/main/assets/3d/indus-ad-3d-scan-better.png" /></p>
+<p><em>Scan 50 from recording <code class="docutils literal notranslate"><span class="pre">13-58-22.898-26baac652baff76ab3b5eed15a059659</span></code>. The preview plots the first three little-endian float32 values of each 20-byte point sample as XYZ.</em></p>
+<p><img alt="Front-camera frame from the same recording as the LiDAR example." src="https://huggingface.co/datasets/gagandeepreehal/indus-ad-assets/resolve/main/assets/3d/indus-ad-3d-camera-better.jpg" /></p>
+<p><em>Front-camera frame 49 from the same recording is about 46.2 ms earlier on the recording timeline. The match uses time only.</em></p>
+</section>
+<section id="at-a-glance">
+<h2>At a glance<a class="headerlink" href="#at-a-glance" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Resource</p></th>
+<th class="head text-right"><p>This release</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Shared recordings</p></td>
+<td class="text-right"><p>8</p></td>
+</tr>
+<tr class="row-odd"><td><p>Indexed LiDAR scans</p></td>
+<td class="text-right"><p>76,052</p></td>
+</tr>
+<tr class="row-even"><td><p>LiDAR payload tar shards</p></td>
+<td class="text-right"><p>31</p></td>
+</tr>
+<tr class="row-odd"><td><p>Scan index Parquet files</p></td>
+<td class="text-right"><p>8</p></td>
+</tr>
+<tr class="row-even"><td><p>Calibration Parquet files</p></td>
+<td class="text-right"><p>8</p></td>
+</tr>
+<tr class="row-odd"><td><p>Recording index Parquet files</p></td>
+<td class="text-right"><p>1</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="scan-metadata">
+<h2>Scan metadata<a class="headerlink" href="#scan-metadata" title="Link to this heading"></a></h2>
+<p>Scans pair compressed point data with JSON sidecars. The Ouster OS1-128 Rev7 uses the <code class="docutils literal notranslate"><span class="pre">RNG19_RFL8_SIG16_NIR16</span></code> single-return profile. Calibration tables include beam angles and sensor transforms. The internal IMU configuration is available in metadata.</p>
+<p>See the <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-3d/blob/main/collateral/lidar-extraction/metadata.schema.json">metadata schema</a>, <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-3d/blob/main/collateral/lidar-extraction/schemas/4d4b9f718f6f32bc77888f9af0188dc39fb130bfe601450e59aef1777cc26445.descriptor.pb">source protobuf descriptor</a>, and <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-3d/blob/main/collateral/lidar-extraction/read_scan.py">reader example</a>.</p>
+</section>
+<section id="use-alongside-indus-ad">
+<h2>Use alongside INDUS-AD<a class="headerlink" href="#use-alongside-indus-ad" title="Link to this heading"></a></h2>
+<p>Request access to both <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad">INDUS-AD</a> and this release. Join scans to camera and GNSS rows by <code class="docutils literal notranslate"><span class="pre">recording_id</span></code>, then match timestamps. Use <code class="docutils literal notranslate"><span class="pre">asset_path</span></code>, <code class="docutils literal notranslate"><span class="pre">points_member</span></code>, and <code class="docutils literal notranslate"><span class="pre">metadata_member</span></code> to read a scan.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Shared recording example</p></th>
+<th class="head"><p>LiDAR index</p></th>
+<th class="head"><p>Camera frame metadata</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">13-58-22.898-26baac652baff76ab3b5eed15a059659</span></code></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-3d/blob/main/data/tables/lidar-scans/bucket=8e/part-13-58-22.898-26baac652baff76ab3b5eed15a059659.parquet">230 scan rows</a></p></td>
+<td><p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/blob/main/data/tables/camera-frames/camera%3Dcam_front/bucket%3D8e/part-13-58-22.898-26baac652baff76ab3b5eed15a059659.parquet">229 <code class="docutils literal notranslate"><span class="pre">cam_front</span></code> frames</a></p></td>
+</tr>
+</tbody>
+</table>
+<p>Points use the native LiDAR frame. For projection, use the <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/SENSOR_MOUNTING_GEOMETRY.html">mounting geometry</a> and per-recording calibration. Camera-to-LiDAR projection accuracy has not been validated.</p>
+</section>
+<section id="dataset-files-and-reproducibility">
+<h2>Dataset files and reproducibility<a class="headerlink" href="#dataset-files-and-reproducibility" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>data/
+  lidar/bucket=&lt;id&gt;/&lt;recording_id&gt;/part-*.tar
+  manifests/lidar-extraction.jsonl
+  tables/
+    lidar-scans/bucket=&lt;id&gt;/part-&lt;recording_id&gt;.parquet
+    lidar-calibrations/bucket=&lt;id&gt;/part-&lt;recording_id&gt;.parquet
+    recordings/recordings.parquet
+collateral/lidar-extraction/schemas/*.descriptor.pb
+</pre></div>
+</div>
+<p>TAR members use <code class="docutils literal notranslate"><span class="pre">*.points.bin.zst</span></code> for point bytes and <code class="docutils literal notranslate"><span class="pre">*.metadata.json</span></code> for scan metadata. The <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-3d/blob/main/data/manifests/lidar-extraction.jsonl">extraction manifest</a> lists paths and checksums.</p>
+<section id="lidar-metadata-and-timing">
+<h3>LiDAR metadata and timing<a class="headerlink" href="#lidar-metadata-and-timing" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">time_of_day_ns</span></code> is scan time in Asia/Kolkata. <code class="docutils literal notranslate"><span class="pre">time_offset_ns</span></code> aliases <code class="docutils literal notranslate"><span class="pre">sensor_time_offset_ns</span></code>. These offsets can be negative and remain continuous across midnight. The offset is a time reference for a recording.</p>
+<p>Column times use the LiDAR’s internal oscillator. Nonzero values are relative to the first valid column time in each recording. Missing column times are null.</p>
+<p>Each scan sidecar is UTF-8 JSON with <code class="docutils literal notranslate"><span class="pre">schema_version</span></code> 1. Use the calibration table to read the associated calibration fields. Point coordinates use the native LiDAR frame.</p>
+</section>
+</section>
+<section id="dataset-viewer">
+<h2>Dataset Viewer<a class="headerlink" href="#dataset-viewer" title="Link to this heading"></a></h2>
+<p>Both Viewer configurations use the technical split name <code class="docutils literal notranslate"><span class="pre">train</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Configuration</p></th>
+<th class="head"><p>Row represents</p></th>
+<th class="head"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">default</span></code></p></td>
+<td><p>One recording</p></td>
+<td><p>Recording identity, scan count, and recording-level extraction metadata</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lidar_scans</span></code></p></td>
+<td><p>One LiDAR scan</p></td>
+<td><p>Scan identity, timestamps, calibration ID, and TAR member paths</p></td>
+</tr>
+</tbody>
+</table>
+<p>See the <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/LIDAR_DATASET_SCHEMA.html#viewer-columns">Viewer column tables</a> for every published field.</p>
+<p>For full point data, download the TAR shard listed in the scan row.</p>
+</section>
+<section id="access-and-license">
+<span id="access"></span><h2>Access<a class="headerlink" href="#access-and-license" title="Link to this heading"></a></h2>
+<p>Request access on <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-3d">Hugging Face</a>. Camera and GNSS data for the shared recordings are available separately in <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad">INDUS-AD</a>.</p>
+</section>
+<section id="limitations-and-responsible-use">
+<h2>Limitations and responsible use<a class="headerlink" href="#limitations-and-responsible-use" title="Link to this heading"></a></h2>
+<p>This release contains LiDAR scans and calibration. 3D object labels are unavailable. The paired example uses timestamps to associate the scan and camera frame. Camera-to-LiDAR projection accuracy remains unvalidated.</p>
+<p>Follow the <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DATASET_PRIVACY_AND_TAKEDOWN.html">privacy and takedown policy</a>. For a privacy or takedown report, email <a class="reference external" href="mailto:indus-ad&#37;&#52;&#48;gagandeepreehal&#46;com">indus-ad<span>&#64;</span>gagandeepreehal<span>&#46;</span>com</a> and include the dataset name and recording ID or file path, if available.</p>
+</section>
+<section id="license">
+<h2>License<a class="headerlink" href="#license" title="Link to this heading"></a></h2>
+<p>Licensed under <a class="reference external" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Credit the source and indicate changes. Commercial use is prohibited.</p>
+</section>
+<section id="citation">
+<h2>Citation<a class="headerlink" href="#citation" title="Link to this heading"></a></h2>
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@dataset</span><span class="p">{</span><span class="nl">indus_ad_3d_2026</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{Gagandeep Reehal}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{INDUS-AD 3D: LiDAR companion to INDUS-AD}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">      </span><span class="p">=</span><span class="w"> </span><span class="s">{2026}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">publisher</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Gagandeep Reehal}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">url</span><span class="w">       </span><span class="p">=</span><span class="w"> </span><span class="s">{https://huggingface.co/datasets/gagandeepreehal/indus-ad-3d}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="authorship-and-maintenance">
+<h2>Authorship and maintenance<a class="headerlink" href="#authorship-and-maintenance" title="Link to this heading"></a></h2>
+<p><strong>Author and publisher: Gagandeep Reehal.</strong></p>
+<p>Use the <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-3d/discussions">repository discussions</a> for non-sensitive questions and corrections.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="indus-ad-sample.html" class="btn btn-neutral float-left" title="INDUS-AD Sample" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="DATASET_SCHEMA.html" class="btn btn-neutral float-right" title="Dataset schema and annotation coverage" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

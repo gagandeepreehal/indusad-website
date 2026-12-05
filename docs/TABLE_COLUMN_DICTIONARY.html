@@ -1,0 +1,1573 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Column dictionary for normalized source tables &mdash; INDUS-AD documentation  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/indus-docs.css?v=85fd2633" />
+
+  
+    <link rel="canonical" href="https://indusad.gagandeepreehal.com/docs/TABLE_COLUMN_DICTIONARY.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=7f41d439"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Sensor and timing conventions" href="SENSOR_AND_TIMING_CONVENTIONS.html" />
+    <link rel="prev" title="INDUS-AD 3D dataset schema" href="LIDAR_DATASET_SCHEMA.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            INDUS-AD documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<p class="indus-site-link"><a href="../">INDUS-AD website</a></p>
+
+              <p class="caption" role="heading"><span class="caption-text">Data distributions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html">Distribution charts and methods</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Datasets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad.html">INDUS-AD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-monocam.html">INDUS-AD Monocam</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-sample.html">INDUS-AD Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-3d.html">INDUS-AD 3D</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Technical reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="DATASET_SCHEMA.html">Dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MONOCAM_DATASET_SCHEMA.html">Monocam dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SAMPLE_DATASET_SCHEMA.html">Sample dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LIDAR_DATASET_SCHEMA.html">3D dataset schema</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Column dictionary</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#auxiliary-messages">auxiliary-messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#calibrations">calibrations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#camera-frames">camera-frames</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#camera-messages">camera-messages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gap-events">gap-events</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gnss">gnss</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#keyframes">keyframes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#recording-metadata">recording-metadata</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#recording-quality-summary">recording-quality-summary</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sync-groups">sync-groups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#annotations-frame-labels">annotations/frame-labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#annotations-dense-index">annotations/dense-index</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#calibration-and-gnss-payloads">Calibration and GNSS payloads</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="SENSOR_AND_TIMING_CONVENTIONS.html">Sensor and timing conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SENSOR_MOUNTING_GEOMETRY.html">Sensor mounting geometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CAMERA_INTRINSICS.html">Camera intrinsics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CAMERA_EXTRINSICS.html">Camera extrinsics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="THIRD_PARTY_NOTICES.html">Third-party notices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DATASET_PRIVACY_AND_TAKEDOWN.html">Privacy and takedown</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Devkit</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="devkit-quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devkit-troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devkit-annotation-coverage.html">Annotation coverage and exact joins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEVKIT_TIMING_POLICY.html">Timing and trimming policy</a></li>
+</ul>
+
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">INDUS-AD documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Column dictionary for normalized source tables</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="column-dictionary-for-normalized-source-tables">
+<h1>Column dictionary for normalized source tables<a class="headerlink" href="#column-dictionary-for-normalized-source-tables" title="Link to this heading"></a></h1>
+<p>Time-of-day fields store nanoseconds without a capture date. Offsets are recording-relative within their own timestamp domain. Use recording, camera, and channel identities with compatible timestamps for joins.</p>
+<p>The per-file Arrow schema specifies types and nullability. In frame-label tables, <code class="docutils literal notranslate"><span class="pre">split</span></code> is the sampling-group field and folders use <code class="docutils literal notranslate"><span class="pre">sample_group=</span></code>.</p>
+<section id="auxiliary-messages">
+<h2>auxiliary-messages<a class="headerlink" href="#auxiliary-messages" title="Link to this heading"></a></h2>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">data/tables/auxiliary-messages/bucket=00/part-12-18-59.400-29e39d129f8745b535957b42fb1cc041.parquet</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>Arrow type</p></th>
+<th class="head"><p>Nullable</p></th>
+<th class="head"><p>Meaning / unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">schema_version</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int16</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Serialized table schema version.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">recording_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Date-free recording join key.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">log_time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Time-of-day nanoseconds in the log namespace; date removed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">log_time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative nanoseconds in the log timestamp namespace.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">publish_time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Time-of-day nanoseconds in the publish namespace; date removed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">publish_time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative nanoseconds in the publish timestamp namespace.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">channel</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Original message topic; GNSS uses gnss or rec_gnss. Filter before computing rates or trajectories.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">schema_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source field schema name. Meaning must be interpreted within the associated record schema.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">schema_hash</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Opaque source-schema identity; not an accuracy or privacy score.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sequence</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source message sequence value; not a universal frame clock.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fields_json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>JSON-encoded source fields. GNSS includes pose/quality objects; calibration includes intrinsic/extrinsic. Inspect nested source metadata before geometric use.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="calibrations">
+<h2>calibrations<a class="headerlink" href="#calibrations" title="Link to this heading"></a></h2>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">data/tables/calibrations/bucket=00/part-12-18-59.400-29e39d129f8745b535957b42fb1cc041.parquet</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>Arrow type</p></th>
+<th class="head"><p>Nullable</p></th>
+<th class="head"><p>Meaning / unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">schema_version</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int16</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Serialized table schema version.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">recording_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Date-free recording join key.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source metadata/calibration record kind.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">key</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source metadata/calibration record key.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Nanoseconds; time of day. Interpret in the associated source timing domain.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Nanoseconds; time offset. Interpret in the associated source timing domain.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fields_json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>JSON-encoded source fields. GNSS includes pose/quality objects; calibration includes intrinsic/extrinsic. Inspect nested source metadata before geometric use.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="camera-frames">
+<h2>camera-frames<a class="headerlink" href="#camera-frames" title="Link to this heading"></a></h2>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">data/tables/camera-frames/camera=cam_front/bucket=00/part-12-18-59.400-29e39d129f8745b535957b42fb1cc041.parquet</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>Arrow type</p></th>
+<th class="head"><p>Nullable</p></th>
+<th class="head"><p>Meaning / unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">schema_version</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int16</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Serialized table schema version.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">recording_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Date-free recording join key.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">camera_index</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int16</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source camera index; use source_camera_name for identity.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">source_camera_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Decoded camera identity; do not infer from array position.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">camera_time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Time-of-day nanoseconds in the camera namespace; date removed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">camera_time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative nanoseconds in the camera timestamp namespace.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frame_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Published frame identifier in its source namespace.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rec_frame_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recorded-path frame identifier; not interchangeable with frame_id.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rec_time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Time-of-day nanoseconds in the rec namespace; date removed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rec_time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative nanoseconds in the rec timestamp namespace.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">batch_time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Time-of-day nanoseconds in the batch namespace; date removed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">batch_time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative nanoseconds in the batch timestamp namespace.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">declared_camera_count</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int32</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Camera count declared by the producer message.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">full_batch</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source flag for a full producer batch.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">log_time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Time-of-day nanoseconds in the log namespace; date removed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">log_time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative nanoseconds in the log timestamp namespace.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">publish_time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Time-of-day nanoseconds in the publish namespace; date removed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">publish_time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative nanoseconds in the publish timestamp namespace.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">channel</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Original message topic; GNSS uses gnss or rec_gnss. Filter before computing rates or trajectories.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">schema_hash</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Opaque source-schema identity; not an accuracy or privacy score.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sequence</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source message sequence value; not a universal frame clock.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">message_index</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source message index within a recording.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">format</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source encoded format identifier.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">width</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int32</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Pixel width.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">height</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int32</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Pixel height.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">file_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Published media path/reference; resolve relative to the documented dataset context.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">discontinuity_interval_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int32</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Identifier for a decoded discontinuity interval.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">packet_index</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Encoded packet/access-unit index.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">relative_pts_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Nanoseconds; relative pts. Interpret in the associated source timing domain.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">relative_dts_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Nanoseconds; relative dts. Interpret in the associated source timing domain.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">duration_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Nanoseconds; duration. Interpret in the associated source timing domain.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">keyframe</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Encoded-frame keyframe indicator.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">access_unit_sha256</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>SHA-256 content identity (or JSON mapping of identities), not a quality metric.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nal_payload_sha256</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>SHA-256 content identity (or JSON mapping of identities), not a quality metric.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="camera-messages">
+<h2>camera-messages<a class="headerlink" href="#camera-messages" title="Link to this heading"></a></h2>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">data/tables/camera-messages/bucket=00/part-12-18-59.400-29e39d129f8745b535957b42fb1cc041.parquet</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>Arrow type</p></th>
+<th class="head"><p>Nullable</p></th>
+<th class="head"><p>Meaning / unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">schema_version</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int16</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Serialized table schema version.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">recording_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Date-free recording join key.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">message_index</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source message index within a recording.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">log_time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Time-of-day nanoseconds in the log namespace; date removed.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">log_time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative nanoseconds in the log timestamp namespace.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">publish_time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Time-of-day nanoseconds in the publish namespace; date removed.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">publish_time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative nanoseconds in the publish timestamp namespace.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">channel</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Original message topic; GNSS uses gnss or rec_gnss. Filter before computing rates or trajectories.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sequence</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source message sequence value; not a universal frame clock.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">schema_hash</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Opaque source-schema identity; not an accuracy or privacy score.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">declared_camera_count</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int32</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Camera count declared by the producer message.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">full_batch</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source flag for a full producer batch.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fields_json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>JSON-encoded source fields. GNSS includes pose/quality objects; calibration includes intrinsic/extrinsic. Inspect nested source metadata before geometric use.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">access_unit_sha256_json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>SHA-256 content identity (or JSON mapping of identities), not a quality metric.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nal_payload_sha256_json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>SHA-256 content identity (or JSON mapping of identities), not a quality metric.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="gap-events">
+<h2>gap-events<a class="headerlink" href="#gap-events" title="Link to this heading"></a></h2>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">data/tables/gap-events/bucket=00/part-12-18-59.400-29e39d129f8745b535957b42fb1cc041.parquet</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>Arrow type</p></th>
+<th class="head"><p>Nullable</p></th>
+<th class="head"><p>Meaning / unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">schema_version</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int16</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Serialized table schema version.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">recording_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Date-free recording join key.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scope</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Gap-event scope.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">camera</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Camera identity associated with the gap, when populated.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">previous_time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Time-of-day nanoseconds in the previous namespace; date removed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">previous_time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative nanoseconds in the previous timestamp namespace.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">next_time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Time-of-day nanoseconds in the next namespace; date removed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">next_time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative nanoseconds in the next timestamp namespace.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">previous_frame_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source field previous frame id. Meaning must be interpreted within the associated record schema.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">next_frame_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source field next frame id. Meaning must be interpreted within the associated record schema.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inferred_missing_count</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Count inferred missing from timing; not directly observed missing image content.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gap_duration_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Nanoseconds; gap duration. Interpret in the associated source timing domain.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">discontinuity_interval_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int32</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Identifier for a decoded discontinuity interval.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="gnss">
+<h2>gnss<a class="headerlink" href="#gnss" title="Link to this heading"></a></h2>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">data/tables/gnss/bucket=00/part-12-18-59.400-29e39d129f8745b535957b42fb1cc041.parquet</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>Arrow type</p></th>
+<th class="head"><p>Nullable</p></th>
+<th class="head"><p>Meaning / unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">schema_version</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int16</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Serialized table schema version.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">recording_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Date-free recording join key.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">log_time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Time-of-day nanoseconds in the log namespace; date removed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">log_time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative nanoseconds in the log timestamp namespace.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">publish_time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Time-of-day nanoseconds in the publish namespace; date removed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">publish_time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative nanoseconds in the publish timestamp namespace.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">channel</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Original message topic; GNSS uses gnss or rec_gnss. Filter before computing rates or trajectories.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">schema_hash</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Opaque source-schema identity; not an accuracy or privacy score.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sequence</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source message sequence value; not a universal frame clock.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fields_json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>JSON-encoded source fields. GNSS includes pose/quality objects; calibration includes intrinsic/extrinsic. Inspect nested source metadata before geometric use.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="keyframes">
+<h2>keyframes<a class="headerlink" href="#keyframes" title="Link to this heading"></a></h2>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">data/tables/keyframes/camera=cam_front/bucket=00/part-12-18-59.400-29e39d129f8745b535957b42fb1cc041.parquet</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>Arrow type</p></th>
+<th class="head"><p>Nullable</p></th>
+<th class="head"><p>Meaning / unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">schema_version</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int16</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Serialized table schema version.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">recording_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Date-free recording join key.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">camera_index</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int16</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source camera index; use source_camera_name for identity.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">source_camera_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Decoded camera identity; do not infer from array position.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">camera_time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Time-of-day nanoseconds in the camera namespace; date removed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">camera_time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative nanoseconds in the camera timestamp namespace.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frame_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Published frame identifier in its source namespace.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rec_frame_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recorded-path frame identifier; not interchangeable with frame_id.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rec_time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Time-of-day nanoseconds in the rec namespace; date removed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rec_time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative nanoseconds in the rec timestamp namespace.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">batch_time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Time-of-day nanoseconds in the batch namespace; date removed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">batch_time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative nanoseconds in the batch timestamp namespace.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">declared_camera_count</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int32</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Camera count declared by the producer message.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">full_batch</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source flag for a full producer batch.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">log_time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Time-of-day nanoseconds in the log namespace; date removed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">log_time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative nanoseconds in the log timestamp namespace.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">publish_time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Time-of-day nanoseconds in the publish namespace; date removed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">publish_time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative nanoseconds in the publish timestamp namespace.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">channel</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Original message topic; GNSS uses gnss or rec_gnss. Filter before computing rates or trajectories.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">schema_hash</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Opaque source-schema identity; not an accuracy or privacy score.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sequence</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source message sequence value; not a universal frame clock.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">message_index</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source message index within a recording.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">format</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source encoded format identifier.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">width</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int32</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Pixel width.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">height</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int32</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Pixel height.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">file_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Published media path/reference; resolve relative to the documented dataset context.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">discontinuity_interval_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int32</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Identifier for a decoded discontinuity interval.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">packet_index</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Encoded packet/access-unit index.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">relative_pts_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Nanoseconds; relative pts. Interpret in the associated source timing domain.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">relative_dts_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Nanoseconds; relative dts. Interpret in the associated source timing domain.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">duration_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Nanoseconds; duration. Interpret in the associated source timing domain.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">keyframe</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Encoded-frame keyframe indicator.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">access_unit_sha256</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>SHA-256 content identity (or JSON mapping of identities), not a quality metric.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nal_payload_sha256</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>SHA-256 content identity (or JSON mapping of identities), not a quality metric.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="recording-metadata">
+<h2>recording-metadata<a class="headerlink" href="#recording-metadata" title="Link to this heading"></a></h2>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">data/tables/recording-metadata/bucket=00/part-12-18-59.400-29e39d129f8745b535957b42fb1cc041.parquet</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>Arrow type</p></th>
+<th class="head"><p>Nullable</p></th>
+<th class="head"><p>Meaning / unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">schema_version</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int16</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Serialized table schema version.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">recording_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Date-free recording join key.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source metadata/calibration record kind.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">key</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source metadata/calibration record key.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Nanoseconds; time of day. Interpret in the associated source timing domain.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Nanoseconds; time offset. Interpret in the associated source timing domain.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fields_json</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>JSON-encoded source fields. GNSS includes pose/quality objects; calibration includes intrinsic/extrinsic. Inspect nested source metadata before geometric use.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="recording-quality-summary">
+<h2>recording-quality-summary<a class="headerlink" href="#recording-quality-summary" title="Link to this heading"></a></h2>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">data/tables/recording-quality-summary/recording_quality_summary.parquet</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>Arrow type</p></th>
+<th class="head"><p>Nullable</p></th>
+<th class="head"><p>Meaning / unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">recording_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Date-free recording join key.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">recording_duration_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Longest camera-stream duration for the recording, in nanoseconds.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">available_camera_count</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Number of available camera streams.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">available_cameras</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list&lt;element:</span> <span class="pre">string&gt;</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Available camera identities.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">camera_frame_count</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source counted camera frames.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">camera_inferred_missing_count</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Timing-inferred missing camera frames.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">camera_discontinuity_count</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Camera discontinuity count.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">camera_max_gap_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Nanoseconds; camera max gap. Interpret in the associated source timing domain.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gnss_sample_count</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Combined GNSS message count across source channels; not deduplicated positions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gnss_valid_count</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Combined messages marked valid by source quality fields.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gnss_valid_known_count</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Messages with known source validity.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gnss_valid_ratio</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">double</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Valid fraction under the source summary definition.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gnss_gaps_over_500ms_count</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Count of GNSS gaps above 500 milliseconds under the source summary.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gnss_max_gap_ms</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">double</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Milliseconds; gnss max gap.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sync_group_count</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Number of decoded synchronization groups.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sync_groups_over_20ms_count</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Groups whose observed timestamp spread exceeds 20 milliseconds.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sync_median_skew_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Nanoseconds; sync median skew. Interpret in the associated source timing domain.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sync_p95_skew_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Nanoseconds; sync p95 skew. Interpret in the associated source timing domain.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sync_max_skew_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Nanoseconds; sync max skew. Interpret in the associated source timing domain.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">source_dataset_revision</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Immutable source-representation provenance revision.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">decoded_dataset_revision</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Immutable decoded-representation provenance revision.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">quality_schema_version</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Version of the quality-summary schema.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sync-groups">
+<h2>sync-groups<a class="headerlink" href="#sync-groups" title="Link to this heading"></a></h2>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">data/tables/sync-groups/bucket=00/part-12-18-59.400-29e39d129f8745b535957b42fb1cc041.parquet</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>Arrow type</p></th>
+<th class="head"><p>Nullable</p></th>
+<th class="head"><p>Meaning / unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">schema_version</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int16</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Serialized table schema version.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">recording_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Date-free recording join key.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">group_index</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Synchronization-group index.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">start_time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Time-of-day nanoseconds in the start namespace; date removed.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">start_time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative nanoseconds in the start timestamp namespace.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">end_time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Time-of-day nanoseconds in the end namespace; date removed.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">end_time_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative nanoseconds in the end timestamp namespace.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nominal_period_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Nanoseconds; nominal period. Interpret in the associated source timing domain.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">expected_cameras</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list&lt;element:</span> <span class="pre">string&gt;</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Expected camera identities for the group.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">available_cameras</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list&lt;element:</span> <span class="pre">string&gt;</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Available camera identities.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">late_start_cameras</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list&lt;element:</span> <span class="pre">string&gt;</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Cameras classified as starting late.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">early_end_cameras</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list&lt;element:</span> <span class="pre">string&gt;</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Cameras classified as ending early.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">observed_counts</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list&lt;element:</span> <span class="pre">int64&gt;</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Per-camera observed counts.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">missing_counts</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list&lt;element:</span> <span class="pre">int64&gt;</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Per-camera inferred missing counts.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">coverage_ratios</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list&lt;element:</span> <span class="pre">double&gt;</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Per-camera coverage fractions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">maximum_skew_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Nanoseconds; maximum skew. Interpret in the associated source timing domain.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">complete_strict</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Strict completeness result under the source quality rule.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="annotations-frame-labels">
+<span id="annotationsframe-labels"></span><h2>annotations/frame-labels<a class="headerlink" href="#annotations-frame-labels" title="Link to this heading"></a></h2>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">data/annotations/camera/frame-labels/sample_group=test/part-0312a1165e8b12306b77174258fee89664bd3d54d1262e2c4554f20c14ee6e2a.parquet</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>Arrow type</p></th>
+<th class="head"><p>Nullable</p></th>
+<th class="head"><p>Meaning / unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">recording_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>no</p></td>
+<td><p>Date-free recording join key.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">camera_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>no</p></td>
+<td><p>Named camera identity.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">selected_time_of_day_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Time-of-day nanoseconds in the selected namespace; date removed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">recording_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative timestamp, nanoseconds, for the sampled frame.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frame_index</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Frame index in the referenced camera sequence.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frame_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>no</p></td>
+<td><p>Published frame identifier in its source namespace.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sample_kind</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>no</p></td>
+<td><p>Source annotation sampling-kind label.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">window_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>no</p></td>
+<td><p>Sampling-window identifier.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">split</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>no</p></td>
+<td><p>Legacy source sampling group (train/validation/test), not an authored benchmark partition.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decoded_width</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int32</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Decoded pixel width.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">decoded_height</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int32</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Decoded pixel height.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">semantic_model_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Retained source provenance/attribution metadata; not an evaluation result. Required licensing disclosures remain applicable.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">semantic_model_revision</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Retained source provenance/attribution metadata; not an evaluation result. Required licensing disclosures remain applicable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">semantic_checkpoint_sha256</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Retained source provenance/attribution metadata; not an evaluation result. Required licensing disclosures remain applicable.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">semantic_fractions</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list&lt;element:</span> <span class="pre">struct&lt;class_id:</span> <span class="pre">int16,</span> <span class="pre">fraction:</span> <span class="pre">float&gt;&gt;</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>List of class_id/fraction entries; machine-generated class-area fractions, not human truth.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">drivable_fraction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Machine-generated class-area fraction; not human ground truth.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lane_marking_fraction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Machine-generated class-area fraction; not human ground truth.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">person_rider_fraction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Machine-generated class-area fraction; not human ground truth.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">two_wheeler_fraction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Machine-generated class-area fraction; not human ground truth.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">four_wheeler_fraction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Machine-generated class-area fraction; not human ground truth.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">building_fraction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Machine-generated class-area fraction; not human ground truth.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vegetation_fraction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Machine-generated class-area fraction; not human ground truth.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sky_fraction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Machine-generated class-area fraction; not human ground truth.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">depth_model_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Retained source provenance/attribution metadata; not an evaluation result. Required licensing disclosures remain applicable.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">depth_model_revision</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Retained source provenance/attribution metadata; not an evaluation result. Required licensing disclosures remain applicable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">depth_checkpoint_sha256</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Retained source provenance/attribution metadata; not an evaluation result. Required licensing disclosures remain applicable.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">depth_normalization_min</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source depth-map normalization bound; interpret with its encoding metadata.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">depth_normalization_max</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source depth-map normalization bound; interpret with its encoding metadata.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">depth_p10</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Machine-generated metric-depth percentile, metres; not measured sensor depth.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">depth_p50</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Machine-generated metric-depth percentile, metres; not measured sensor depth.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">depth_p90</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Machine-generated metric-depth percentile, metres; not measured sensor depth.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weather_model_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Retained source provenance/attribution metadata; not an evaluation result. Required licensing disclosures remain applicable.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">weather_model_revision</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Retained source provenance/attribution metadata; not an evaluation result. Required licensing disclosures remain applicable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weather_clear_probability</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Machine-generated condition score; not a validated calibrated probability.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">weather_overcast_probability</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Machine-generated condition score; not a validated calibrated probability.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weather_rain_probability</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Machine-generated condition score; not a validated calibrated probability.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">weather_fog_probability</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Machine-generated condition score; not a validated calibrated probability.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weather_low_light_probability</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Machine-generated condition score; not a validated calibrated probability.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">weather_uncertain_mixed_probability</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Machine-generated condition score; not a validated calibrated probability.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weather_label</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Weak condition label.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">weather_confidence</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source score for selected weak label; not calibrated accuracy.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weather_margin</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source score separation; not calibrated uncertainty.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">weather_uncertain</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bool</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source weak-label uncertainty flag.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">luminance_mean</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source image-quality statistic; scale/threshold follows the annotation schema, not a human quality label.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">luminance_p05</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source image-quality statistic; scale/threshold follows the annotation schema, not a human quality label.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">luminance_p95</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source image-quality statistic; scale/threshold follows the annotation schema, not a human quality label.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">contrast_std</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source image-quality statistic; scale/threshold follows the annotation schema, not a human quality label.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">saturation_mean</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source image-quality statistic; scale/threshold follows the annotation schema, not a human quality label.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">laplacian_variance</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source image-quality statistic; scale/threshold follows the annotation schema, not a human quality label.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dark_fraction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Machine-generated class-area fraction; not human ground truth.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">overexposed_fraction</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">float</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Machine-generated class-area fraction; not human ground truth.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">semantic_file_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Referenced artifact file name/path in the source annotation record.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">semantic_byte_size</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Artifact byte count.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">semantic_sha256</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>SHA-256 content identity (or JSON mapping of identities), not a quality metric.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">depth_file_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Referenced artifact file name/path in the source annotation record.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">depth_byte_size</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Artifact byte count.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">depth_sha256</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>SHA-256 content identity (or JSON mapping of identities), not a quality metric.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">status</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>no</p></td>
+<td><p>Source processing status; not privacy approval.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">error_type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source processing error category, when present.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">error_message</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Source processing diagnostic, when present.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">semantic_archive_path</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Published dense archive path.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">semantic_archive_member</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Member path inside the corresponding dense archive.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">depth_archive_path</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Published dense archive path.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">depth_archive_member</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Member path inside the corresponding dense archive.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="annotations-dense-index">
+<span id="annotationsdense-index"></span><h2>annotations/dense-index<a class="headerlink" href="#annotations-dense-index" title="Link to this heading"></a></h2>
+<p>Example: <code class="docutils literal notranslate"><span class="pre">data/annotations/camera/dense-index/part-shard-0153c796105695e336f6f136046da2f002c09423d4f743e83ace14413215cb33.parquet</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>Arrow type</p></th>
+<th class="head"><p>Nullable</p></th>
+<th class="head"><p>Meaning / unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">artifact_kind</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Dense artifact kind (semantic/depth as present).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">camera_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Named camera identity.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dtype</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Dense member numeric encoding.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frame_index</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Frame index in the referenced camera sequence.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">height</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Pixel height.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">member_path</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Member path within a dense archive.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">payload_bytes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Artifact byte count.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">payload_sha256</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>SHA-256 content identity (or JSON mapping of identities), not a quality metric.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">recording_id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Date-free recording join key.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">recording_offset_ns</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Recording-relative timestamp, nanoseconds, for the sampled frame.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shard_path</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">string</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Published dense archive path.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">width</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">int64</span></code></p></td>
+<td><p>yes</p></td>
+<td><p>Pixel width.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="calibration-and-gnss-payloads">
+<h2>Calibration and GNSS payloads<a class="headerlink" href="#calibration-and-gnss-payloads" title="Link to this heading"></a></h2>
+<p>Read per-camera intrinsics from <code class="docutils literal notranslate"><span class="pre">fields_json.intrinsic</span></code> and mounting transforms from <code class="docutils literal notranslate"><span class="pre">calibrated_extrinsics</span></code>. For frame joins, check that the mounting transform is consistent across calibration rows for each recording and camera, then join one row per pair. See <a class="reference internal" href="CAMERA_INTRINSICS.html"><span class="std std-doc">camera intrinsics</span></a> and <a class="reference internal" href="CAMERA_EXTRINSICS.html"><span class="std std-doc">camera extrinsics</span></a>.</p>
+<p>GNSS <code class="docutils literal notranslate"><span class="pre">fields_json</span></code> contains the pose payload. Filter <code class="docutils literal notranslate"><span class="pre">channel</span></code> before building trajectories. For flattened Viewer fields and timing defaults, see the <a class="reference internal" href="DATASET_SCHEMA.html"><span class="std std-doc">dataset schema</span></a> and <a class="reference internal" href="DEVKIT_TIMING_POLICY.html"><span class="std std-doc">devkit timing policy</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="LIDAR_DATASET_SCHEMA.html" class="btn btn-neutral float-left" title="INDUS-AD 3D dataset schema" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="SENSOR_AND_TIMING_CONVENTIONS.html" class="btn btn-neutral float-right" title="Sensor and timing conventions" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

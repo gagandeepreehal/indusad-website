@@ -1,0 +1,476 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INDUS-AD Monocam: Single-Camera Driving Dataset &mdash; INDUS-AD documentation  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/indus-docs.css?v=85fd2633" />
+
+  
+    <link rel="canonical" href="https://indusad.gagandeepreehal.com/docs/indus-ad-monocam.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=7f41d439"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="INDUS-AD Sample" href="indus-ad-sample.html" />
+    <link rel="prev" title="INDUS-AD: Indian Dataset of Unstructured Urban Scenes for Autonomous Driving" href="indus-ad.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            INDUS-AD documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<p class="indus-site-link"><a href="../">INDUS-AD website</a></p>
+
+              <p class="caption" role="heading"><span class="caption-text">Data distributions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html">Distribution charts and methods</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Datasets</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="indus-ad.html">INDUS-AD</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">INDUS-AD Monocam</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#readme-index">README index</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#release-breakdown">Release breakdown</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#download-a-sample">Download a sample</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#key-facts">Key facts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#four-ways-to-work-with-indus-ad-monocam">Four ways to work with INDUS-AD Monocam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dataset-structure">Dataset structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#download-one-camera-video">Download one camera video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dataset-resources">Dataset resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#data-distributions">Data distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scenario-files">Scenario files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sampling-and-splits">Sampling and splits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dataset-viewer">Dataset Viewer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sensor-timing-privacy-and-annotations">Sensor timing, privacy, and annotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#intended-uses">Intended uses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#limitations-and-responsible-use">Limitations and responsible use</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#license">License</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#citation">Citation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#authorship-and-maintenance">Authorship and maintenance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-sample.html">INDUS-AD Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-3d.html">INDUS-AD 3D</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Technical reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="DATASET_SCHEMA.html">Dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MONOCAM_DATASET_SCHEMA.html">Monocam dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SAMPLE_DATASET_SCHEMA.html">Sample dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LIDAR_DATASET_SCHEMA.html">3D dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TABLE_COLUMN_DICTIONARY.html">Column dictionary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SENSOR_AND_TIMING_CONVENTIONS.html">Sensor and timing conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SENSOR_MOUNTING_GEOMETRY.html">Sensor mounting geometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CAMERA_INTRINSICS.html">Camera intrinsics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CAMERA_EXTRINSICS.html">Camera extrinsics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="THIRD_PARTY_NOTICES.html">Third-party notices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DATASET_PRIVACY_AND_TAKEDOWN.html">Privacy and takedown</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Devkit</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="devkit-quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devkit-troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devkit-annotation-coverage.html">Annotation coverage and exact joins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEVKIT_TIMING_POLICY.html">Timing and trimming policy</a></li>
+</ul>
+
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">INDUS-AD documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">INDUS-AD Monocam: Single-Camera Driving Dataset</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="indus-ad-monocam-single-camera-driving-dataset">
+<h1>INDUS-AD Monocam: Single-Camera Driving Dataset<a class="headerlink" href="#indus-ad-monocam-single-camera-driving-dataset" title="Link to this heading"></a></h1>
+<p id="indus-ad-monocam-decoded-single-camera-driving-dataset"><a class="reference external" href="https://indusad.gagandeepreehal.com/docs/indus-ad-monocam.html"><img alt="Hugging Face dataset downloads in the last 30 days" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fdatasets%2Fgagandeepreehal%2Findus-ad-monocam&amp;query=%24.downloads&amp;label=30-day%20downloads&amp;logo=huggingface&amp;color=yellow" /></a></p>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/">INDUS-AD website</a> · <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/MONOCAM_DATASET_SCHEMA.html">Monocam technical guide</a></p>
+<p><img alt="INDUS-AD Monocam cover with original release figures and illustrative street imagery." src="https://huggingface.co/datasets/gagandeepreehal/indus-ad-assets/resolve/0b23b5eae4a7031ebc2a33b3bf3ebdc7b3fbf3af/assets/monocam/monocam-hero-v1.png" /></p>
+<p><em>AI-generated illustration.</em></p>
+<p>INDUS-AD Monocam is the single-camera release in the INDUS-AD dataset family. It includes <strong>96 recordings</strong>, <strong>2.93 hours of indexed front-camera video</strong>, and <strong>105,692 camera frames</strong>, with timing, calibration, GNSS, and sampled semantic and depth annotations. The published repository is approximately <strong>36.03 GB</strong>.</p>
+<p><strong>The INDUS-AD package</strong> also includes the <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad">main multi-camera release</a> and the <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-3d">3D LiDAR companion</a>. The three releases cover <strong>1,565 distinct recordings and 88.24 recording hours</strong>.</p>
+<section id="readme-index">
+<h2>README index<a class="headerlink" href="#readme-index" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Start here</strong></p>
+<ul>
+<li><p><a class="reference internal" href="#release-breakdown">Release breakdown</a></p></li>
+<li><p><a class="reference internal" href="#download-a-sample">Download a sample</a></p></li>
+<li><p><a class="reference internal" href="#overview">Overview</a></p></li>
+<li><p><a class="reference internal" href="#key-facts">Key facts</a></p></li>
+</ul>
+</li>
+<li><p><strong>Work with the data</strong></p>
+<ul>
+<li><p><a class="reference internal" href="#four-ways-to-work-with-indus-ad-monocam">Four ways to work</a></p></li>
+<li><p><a class="reference internal" href="#dataset-structure">Dataset structure</a></p></li>
+<li><p><a class="reference internal" href="#download-one-camera-video">Download one camera video</a></p></li>
+<li><p><a class="reference internal" href="#dataset-resources">Dataset resources</a></p></li>
+<li><p><a class="reference internal" href="#data-distributions">Data distributions</a></p></li>
+<li><p><a class="reference internal" href="#scenario-files">Scenario files</a></p></li>
+</ul>
+</li>
+<li><p><strong>Research and data use</strong></p>
+<ul>
+<li><p><a class="reference internal" href="#sampling-and-splits">Sampling and splits</a></p></li>
+<li><p><a class="reference internal" href="#dataset-viewer">Dataset Viewer</a></p></li>
+<li><p><a class="reference internal" href="#sensor-timing-privacy-and-annotations">Sensor timing, privacy, and annotations</a></p></li>
+<li><p><a class="reference internal" href="#intended-uses">Intended uses</a></p></li>
+</ul>
+</li>
+<li><p><strong>Use, cite, and contact</strong></p>
+<ul>
+<li><p><a class="reference internal" href="#limitations-and-responsible-use">Limitations and responsible use</a></p></li>
+<li><p><a class="reference internal" href="#license">License</a></p></li>
+<li><p><a class="reference internal" href="#citation">Citation</a></p></li>
+<li><p><a class="reference internal" href="#authorship-and-maintenance">Authorship and maintenance</a></p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="release-breakdown">
+<h2>Release breakdown<a class="headerlink" href="#release-breakdown" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Release</p></th>
+<th class="head text-right"><p>Recordings</p></th>
+<th class="head text-right"><p>Recording hours</p></th>
+<th class="head text-right"><p>Camera MP4s</p></th>
+<th class="head text-right"><p>LiDAR scans</p></th>
+<th class="head text-right"><p>Published data</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad">INDUS-AD</a> · main multi-camera</p></td>
+<td class="text-right"><p>1,469</p></td>
+<td class="text-right"><p>85.31 h</p></td>
+<td class="text-right"><p>9,927</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>4.006 TB</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-monocam">INDUS-AD Monocam</a> · supplementary single-camera</p></td>
+<td class="text-right"><p>96</p></td>
+<td class="text-right"><p>2.93 h</p></td>
+<td class="text-right"><p>96</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>36.03 GB</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-3d">INDUS-AD 3D</a> · supplementary LiDAR</p></td>
+<td class="text-right"><p>8 shared</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>76,052</p></td>
+<td class="text-right"><p>29.61 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Combined total (all three releases)</strong></p></td>
+<td class="text-right"><p><strong>1,565</strong></p></td>
+<td class="text-right"><p><strong>88.24 h</strong></p></td>
+<td class="text-right"><p><strong>10,023</strong></p></td>
+<td class="text-right"><p><strong>76,052</strong></p></td>
+<td class="text-right"><p><strong>4.072 TB</strong></p></td>
+</tr>
+</tbody>
+</table>
+<p>The combined recording count and timeline count the eight shared 3D recordings once. The figures exclude the separately published sample.</p>
+</section>
+<section id="download-a-sample">
+<h2>Download a sample<a class="headerlink" href="#download-a-sample" title="Link to this heading"></a></h2>
+<p>Start with <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-monocam/blob/main/data/manifests/monocam-layout-009d166b357a1e29117a6d4c.json">one Monocam recording</a> and use the <a class="reference internal" href="#download-one-camera-video">download example</a> after requesting access. The separate <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-sample">INDUS-AD Sample</a> contains eight recordings from the multi-camera release.</p>
+</section>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">recording_id</span></code> to connect each front-camera video with camera timing, calibration, GNSS and annotations. Sampled frames include semantic masks and estimated depth. The <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/MONOCAM_DATASET_SCHEMA.html">Monocam technical guide</a> documents the joins and access paths.</p>
+</section>
+<section id="key-facts">
+<h2>Key facts<a class="headerlink" href="#key-facts" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head text-right"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Recordings / front-camera MP4s</p></td>
+<td class="text-right"><p>96 / 96</p></td>
+</tr>
+<tr class="row-odd"><td><p>Indexed camera duration</p></td>
+<td class="text-right"><p>2:55:59.602 (2.93 h)</p></td>
+</tr>
+<tr class="row-even"><td><p>Camera frames</p></td>
+<td class="text-right"><p>105,692</p></td>
+</tr>
+<tr class="row-odd"><td><p>MP4 payload</p></td>
+<td class="text-right"><p>22,849,753,282 bytes</p></td>
+</tr>
+<tr class="row-even"><td><p>Approximate published repository size</p></td>
+<td class="text-right"><p>36.03 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p>Video format</p></td>
+<td class="text-right"><p>HEVC Main 10, <code class="docutils literal notranslate"><span class="pre">hvc1</span></code>, <code class="docutils literal notranslate"><span class="pre">yuv420p10le</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>GNSS / recorded GNSS rows</p></td>
+<td class="text-right"><p>528,492 / 105,693</p></td>
+</tr>
+<tr class="row-odd"><td><p>Sampled frame labels</p></td>
+<td class="text-right"><p>10,608</p></td>
+</tr>
+<tr class="row-even"><td><p>Dense semantic and depth outputs</p></td>
+<td class="text-right"><p>21,216</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="four-ways-to-work-with-indus-ad-monocam">
+<h2>Four ways to work with INDUS-AD Monocam<a class="headerlink" href="#four-ways-to-work-with-indus-ad-monocam" title="Link to this heading"></a></h2>
+<ul class="simple" id="ways-to-explore-indus-ad-monocam">
+<li><p><strong>Browse</strong> · Preview recordings, pose rows, and semantic and depth outputs in the <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-monocam/viewer">Dataset Viewer</a>.</p></li>
+<li><p><strong>Train</strong> · Select the <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-monocam/tree/main/data/videos/cam_front">front-camera MP4s</a> you need, starting with the <a class="reference internal" href="#download-one-camera-video">one-video example</a>.</p></li>
+<li><p><strong>Align</strong> · Join camera timing, calibration, and pose from the <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-monocam/tree/main/data/tables">normalized sensor tables</a>.</p></li>
+<li><p><strong>Analyze</strong> · Locate full-resolution semantic masks and depth maps through the <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-monocam/tree/main/data/annotations/camera/dense-index">dense index</a>.</p></li>
+</ul>
+</section>
+<section id="dataset-structure">
+<h2>Dataset structure<a class="headerlink" href="#dataset-structure" title="Link to this heading"></a></h2>
+<p><img alt="Illustration of camera video, timing and calibration, GNSS and pose, semantic labels, and depth estimates linked by recording_id." src="https://indusad.gagandeepreehal.com/assets/diagrams/connected-layers.png" /></p>
+<p><strong>One recording, connected layers.</strong> Use <code class="docutils literal notranslate"><span class="pre">recording_id</span></code> to locate the video, timing, calibration, and GNSS for the same recording. Use camera and frame keys for sampled labels and depth estimates.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>data/
+  manifests/
+    monocam-layout-&lt;recording_id&gt;.json
+    monocam-pilot-layout.json
+  viewer/
+    gnss/*.parquet
+    semantic-depth/*.parquet
+    videos/*.parquet
+  videos/
+    cam_front/&lt;bucket&gt;/&lt;recording_id&gt;.mp4
+  tables/
+    auxiliary-messages/
+    calibrations/
+    camera-frames/camera=cam_front/
+    camera-messages/
+    gap-events/
+    gnss/
+    keyframes/camera=cam_front/
+    recording-metadata/
+    sync-groups/
+  annotations/scenario/
+  annotations/camera/
+    frame-labels/sample_group=pilot/
+    dense-index/
+    depth/
+    semantic/
+</pre></div>
+</div>
+<p>Resolve video files from <code class="docutils literal notranslate"><span class="pre">video.path</span></code> in each recording manifest and other artifacts from its <code class="docutils literal notranslate"><span class="pre">files</span></code> array. The release inventory is <code class="docutils literal notranslate"><span class="pre">monocam-pilot-layout.json</span></code>. For frame joins, use recording ID, camera name, and compatible frame or time fields.</p>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/docs/MONOCAM_DATASET_SCHEMA.html#file-layout-and-recording-manifests">File layout and recording manifests</a>.</p>
+</section>
+<section id="download-one-camera-video">
+<h2>Download one camera video<a class="headerlink" href="#download-one-camera-video" title="Link to this heading"></a></h2>
+<p>Install <code class="docutils literal notranslate"><span class="pre">huggingface_hub</span></code>, log in with an account approved for this gated dataset, and select a recording manifest:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">huggingface_hub</span><span class="w"> </span><span class="kn">import</span> <span class="n">HfApi</span><span class="p">,</span> <span class="n">hf_hub_download</span>
+
+<span class="n">repo_id</span> <span class="o">=</span> <span class="s2">"gagandeepreehal/indus-ad-monocam"</span>
+<span class="n">revision</span> <span class="o">=</span> <span class="n">HfApi</span><span class="p">()</span><span class="o">.</span><span class="n">repo_info</span><span class="p">(</span>
+    <span class="n">repo_id</span><span class="p">,</span>
+    <span class="n">repo_type</span><span class="o">=</span><span class="s2">"dataset"</span><span class="p">,</span>
+    <span class="n">revision</span><span class="o">=</span><span class="s2">"main"</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">sha</span>
+
+<span class="n">manifest_path</span> <span class="o">=</span> <span class="n">hf_hub_download</span><span class="p">(</span>
+    <span class="n">repo_id</span><span class="o">=</span><span class="n">repo_id</span><span class="p">,</span>
+    <span class="n">repo_type</span><span class="o">=</span><span class="s2">"dataset"</span><span class="p">,</span>
+    <span class="n">revision</span><span class="o">=</span><span class="n">revision</span><span class="p">,</span>
+    <span class="n">filename</span><span class="o">=</span><span class="s2">"data/manifests/monocam-layout-009d166b357a1e29117a6d4c.json"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">manifest_path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">stream</span><span class="p">:</span>
+    <span class="n">manifest</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">stream</span><span class="p">)</span>
+
+<span class="n">video_path</span> <span class="o">=</span> <span class="n">hf_hub_download</span><span class="p">(</span>
+    <span class="n">repo_id</span><span class="o">=</span><span class="n">repo_id</span><span class="p">,</span>
+    <span class="n">repo_type</span><span class="o">=</span><span class="s2">"dataset"</span><span class="p">,</span>
+    <span class="n">revision</span><span class="o">=</span><span class="n">revision</span><span class="p">,</span>
+    <span class="n">filename</span><span class="o">=</span><span class="n">manifest</span><span class="p">[</span><span class="s2">"video"</span><span class="p">][</span><span class="s2">"path"</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">video_path</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Choose a different recording manifest to download another video.</p>
+</section>
+<section id="dataset-resources">
+<h2>Dataset resources<a class="headerlink" href="#dataset-resources" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/docs/MONOCAM_DATASET_SCHEMA.html#viewer-columns">Monocam schema and Viewer fields</a></p></li>
+<li><p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-monocam/tree/main/data/manifests">Recording manifests</a></p></li>
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/docs/devkit-quickstart.html">INDUS-AD devkit</a> for the multi-camera export workflow and camera requirements</p></li>
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/#comparison">Dataset comparison</a></p></li>
+</ul>
+</section>
+<section id="data-distributions">
+<h2>Data distributions<a class="headerlink" href="#data-distributions" title="Link to this heading"></a></h2>
+<span id="traffic-density-and-sudden-stop-tags"></span><span id="traffic-density-and-stop-candidates"></span><span id="traffic-density"></span><ul class="simple" id="obstacle-type-and-distance">
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#monocam-recording-count">Recording length and camera cadence</a></p></li>
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#monocam-weather">Weather and visibility</a></p></li>
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#monocam-lane-markings">Lane markings</a></p></li>
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#monocam-time-of-day">Time of day</a></p></li>
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#monocam-road-types">Road types</a></p></li>
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#monocam-vehicle-motion">Vehicle motion</a></p></li>
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#monocam-vehicle-speed">Vehicle speed</a></p></li>
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#monocam-gnss-quality">GNSS quality</a></p></li>
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#monocam-traffic-density">Traffic density</a></p></li>
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#obstacle-types-and-depth">Obstacle types and distance</a></p></li>
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#monocam-stops">Braking and stops</a></p></li>
+</ul>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#monocam-distributions">Monocam distribution charts</a> · <a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#monocam-analysis-method">Analysis methods</a> · <a class="reference external" href="https://indusad.gagandeepreehal.com/assets/distribution/monocam/summary.json">Download the aggregate summary</a></p>
+</section>
+<section id="scenario-files">
+<h2>Scenario files<a class="headerlink" href="#scenario-files" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-monocam/tree/main/data/annotations/scenario">Browse scenario files on Hugging Face</a> · <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/MONOCAM_DATASET_SCHEMA.html#scenario-annotation-files">File descriptions and join keys</a></p>
+</section>
+<section id="sampling-and-splits">
+<h2>Sampling and splits<a class="headerlink" href="#sampling-and-splits" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pilot</span></code> is a publication label. Assign recordings to partitions before selecting frames for evaluation. <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/MONOCAM_DATASET_SCHEMA.html#sampling-and-splits">Sampling and split details</a>.</p>
+</section>
+<section id="dataset-viewer">
+<h2>Dataset Viewer<a class="headerlink" href="#dataset-viewer" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Configuration</p></th>
+<th class="head"><p>Row represents</p></th>
+<th class="head"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">videos</span></code> (default)</p></td>
+<td><p>One recording</p></td>
+<td><p>Front-camera video, direct URL, and privacy status</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gnss</span></code></p></td>
+<td><p>One GNSS/pose message</p></td>
+<td><p>Timing, position, motion, orientation, and quality</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">semantic_depth</span></code></p></td>
+<td><p>One sampled camera frame</p></td>
+<td><p>Semantic and depth previews, frame keys, and the estimated depth range</p></td>
+</tr>
+</tbody>
+</table>
+<p>The Viewer uses the technical split name <code class="docutils literal notranslate"><span class="pre">pilot</span></code>. If embedded HEVC playback is unavailable, download the MP4 via <code class="docutils literal notranslate"><span class="pre">video_url</span></code>. <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/MONOCAM_DATASET_SCHEMA.html#viewer-columns">Viewer column definitions</a>.</p>
+</section>
+<section id="sensor-timing-privacy-and-annotations">
+<h2>Sensor timing, privacy, and annotations<a class="headerlink" href="#sensor-timing-privacy-and-annotations" title="Link to this heading"></a></h2>
+<span id="camera-pseudo-labels-and-dense-archives"></span><span id="timing-joins-and-gnss-publication"></span><span id="camera-coverage"></span><ul class="simple" id="video-encoding-and-lineage">
+<li><p><strong>Timing and joins</strong> · Use <code class="docutils literal notranslate"><span class="pre">recording_id</span></code> and the published camera and GNSS offset fields. <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/MONOCAM_DATASET_SCHEMA.html#timing-and-joins">Timing and join keys</a></p></li>
+<li><p><strong>GNSS privacy</strong> · Global horizontal coordinates use a 1 m grid. Local ENU has a per-recording origin. <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/MONOCAM_DATASET_SCHEMA.html#gnss-privacy">GNSS privacy details</a></p></li>
+<li><p><strong>Camera pseudo-labels</strong> · The 10,608 sampled frames have model-generated semantic, depth, weather, and image-quality labels. <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/MONOCAM_DATASET_SCHEMA.html#camera-pseudo-labels">Pseudo-label fields</a></p></li>
+<li><p><strong>Dense archives</strong> · Use the dense index to find the exact TAR members for masks and depth maps. <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/MONOCAM_DATASET_SCHEMA.html#dense-archives">Dense archive layout</a></p></li>
+<li><p><strong>Camera and annotation coverage</strong> · All 96 published videos use <code class="docutils literal notranslate"><span class="pre">cam_front</span></code>. Some TAR members retain the source name <code class="docutils literal notranslate"><span class="pre">cam_front_left</span></code>. <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/MONOCAM_DATASET_SCHEMA.html#camera-and-annotation-coverage">Coverage and calibration</a></p></li>
+<li><p><strong>Video and blur</strong> · MP4s use HEVC Main 10 with automated face and plate blur. <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/MONOCAM_DATASET_SCHEMA.html#video-encoding-and-lineage">Video encoding and lineage</a></p></li>
+</ul>
+</section>
+<section id="intended-uses">
+<h2>Intended uses<a class="headerlink" href="#intended-uses" title="Link to this heading"></a></h2>
+<p>Use Monocam for non-commercial monocular perception, video and world models, pose alignment, localization, or data tooling.</p>
+</section>
+<section id="limitations-and-responsible-use">
+<h2>Limitations and responsible use<a class="headerlink" href="#limitations-and-responsible-use" title="Link to this heading"></a></h2>
+<p>Automated blur can miss identifying details, and trajectories can reveal routes. Do not re-identify or track people or expose sensitive locations. Send private reports to <a class="reference external" href="mailto:indus-ad&#37;&#52;&#48;gagandeepreehal&#46;com">indus-ad<span>&#64;</span>gagandeepreehal<span>&#46;</span>com</a> with the repository and recording ID or file path.</p>
+</section>
+<section id="license">
+<h2>License<a class="headerlink" href="#license" title="Link to this heading"></a></h2>
+<p>Licensed under <a class="reference external" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Credit the source and indicate changes. Commercial use is prohibited.</p>
+</section>
+<section id="citation">
+<h2>Citation<a class="headerlink" href="#citation" title="Link to this heading"></a></h2>
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@dataset</span><span class="p">{</span><span class="nl">indus_ad_monocam_2026</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{Gagandeep Reehal}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{INDUS-AD Monocam: Decoded Single-Camera Driving Dataset}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">      </span><span class="p">=</span><span class="w"> </span><span class="s">{2026}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">publisher</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Gagandeep Reehal}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">url</span><span class="w">       </span><span class="p">=</span><span class="w"> </span><span class="s">{https://huggingface.co/datasets/gagandeepreehal/indus-ad-monocam}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="authorship-and-maintenance">
+<h2>Authorship and maintenance<a class="headerlink" href="#authorship-and-maintenance" title="Link to this heading"></a></h2>
+<p>Published by <strong>Gagandeep Reehal</strong>. Use <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-monocam/discussions">repository discussions</a> for public questions.</p>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/#contact">Website contact details</a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="indus-ad.html" class="btn btn-neutral float-left" title="INDUS-AD: Indian Dataset of Unstructured Urban Scenes for Autonomous Driving" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="indus-ad-sample.html" class="btn btn-neutral float-right" title="INDUS-AD Sample" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,544 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dataset schema and annotation coverage &mdash; INDUS-AD documentation  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/indus-docs.css?v=85fd2633" />
+
+  
+    <link rel="canonical" href="https://indusad.gagandeepreehal.com/docs/DATASET_SCHEMA.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=7f41d439"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="INDUS-AD Monocam dataset schema" href="MONOCAM_DATASET_SCHEMA.html" />
+    <link rel="prev" title="INDUS-AD 3D: LiDAR companion to INDUS-AD" href="indus-ad-3d.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            INDUS-AD documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<p class="indus-site-link"><a href="../">INDUS-AD website</a></p>
+
+              <p class="caption" role="heading"><span class="caption-text">Data distributions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html">Distribution charts and methods</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Datasets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad.html">INDUS-AD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-monocam.html">INDUS-AD Monocam</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-sample.html">INDUS-AD Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-3d.html">INDUS-AD 3D</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Technical reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Dataset schema</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#viewer-columns">Viewer columns</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#source-tables">Source tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scenario-annotation-tables">Scenario annotation tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sensor-timing-privacy-and-annotations">Sensor timing, privacy, and annotations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="MONOCAM_DATASET_SCHEMA.html">Monocam dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SAMPLE_DATASET_SCHEMA.html">Sample dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LIDAR_DATASET_SCHEMA.html">3D dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TABLE_COLUMN_DICTIONARY.html">Column dictionary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SENSOR_AND_TIMING_CONVENTIONS.html">Sensor and timing conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SENSOR_MOUNTING_GEOMETRY.html">Sensor mounting geometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CAMERA_INTRINSICS.html">Camera intrinsics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CAMERA_EXTRINSICS.html">Camera extrinsics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="THIRD_PARTY_NOTICES.html">Third-party notices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DATASET_PRIVACY_AND_TAKEDOWN.html">Privacy and takedown</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Devkit</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="devkit-quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devkit-troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devkit-annotation-coverage.html">Annotation coverage and exact joins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEVKIT_TIMING_POLICY.html">Timing and trimming policy</a></li>
+</ul>
+
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">INDUS-AD documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Dataset schema and annotation coverage</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="dataset-schema-and-annotation-coverage">
+<h1>Dataset schema and annotation coverage<a class="headerlink" href="#dataset-schema-and-annotation-coverage" title="Link to this heading"></a></h1>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Configuration</p></th>
+<th class="head"><p>Row meaning</p></th>
+<th class="head text-right"><p>Reported rows</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>videos</p></td>
+<td><p>One recording with seven camera slots</p></td>
+<td class="text-right"><p>1,469</p></td>
+</tr>
+<tr class="row-odd"><td><p>camera_annotations</p></td>
+<td><p>One sampled camera frame with weak pseudo-labels</p></td>
+<td class="text-right"><p>34,306</p></td>
+</tr>
+<tr class="row-even"><td><p>gnss</p></td>
+<td><p>One GNSS message</p></td>
+<td class="text-right"><p>18,373,026</p></td>
+</tr>
+<tr class="row-odd"><td><p>semantic_depth</p></td>
+<td><p>One sampled frame with display previews</p></td>
+<td class="text-right"><p>34,306</p></td>
+</tr>
+</tbody>
+</table>
+<p>Viewer configurations use the technical split name <code class="docutils literal notranslate"><span class="pre">train</span></code>. The annotation folders use <code class="docutils literal notranslate"><span class="pre">sample_group=</span></code>; the legacy Parquet <code class="docutils literal notranslate"><span class="pre">split</span></code> field stores that sampling group. Neither defines a benchmark partition.</p>
+<p>Annotations cover 3,169 of 9,927 video streams. All 34,306 labelled frames have a semantic mask and depth map in the dense archives. Use the <a class="reference external" href="https://indusad.gagandeepreehal.com/collateral/annotation-coverage.csv">per-stream coverage table</a> or <a class="reference external" href="https://indusad.gagandeepreehal.com/collateral/annotation-coverage.json">coverage summary</a> to check availability. Semantic masks, depth maps, and weather scores are model estimates. Use dense archives for full-resolution data and the Viewer for previews.</p>
+<p>Join camera annotations and dense indexes by <code class="docutils literal notranslate"><span class="pre">recording_id</span></code>, <code class="docutils literal notranslate"><span class="pre">camera_name</span></code>, and <code class="docutils literal notranslate"><span class="pre">frame_id</span></code>. Check uniqueness and coverage before joining the source frame tables.</p>
+<p>The GNSS Viewer flattens coordinates and combines both GNSS channels. Use the source tables and their <code class="docutils literal notranslate"><span class="pre">channel</span></code> field for channel-specific trajectories. See <a class="reference internal" href="SENSOR_AND_TIMING_CONVENTIONS.html"><span class="std std-doc">sensor and timing conventions</span></a>.</p>
+<section id="viewer-columns">
+<h2>Viewer columns<a class="headerlink" href="#viewer-columns" title="Link to this heading"></a></h2>
+<section id="gnss">
+<h3>gnss<a class="headerlink" href="#gnss" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">recording_id</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">log_time_of_day_ns</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">log_time_offset_ns</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">publish_time_of_day_ns</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">publish_time_offset_ns</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frame_id</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_valid</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">time_of_day_ns</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">time_offset_ns</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">utc_time_of_day_ns</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">utc_time_offset_ns</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rec_frame_id</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rec_time_of_day_ns</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rec_time_offset_ns</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">local_enu_origin_offset_ns</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">global_east_m</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">global_north_m</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">global_up_m</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">global_ref_system_type</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">latitude_deg</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">longitude_deg</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">height_m</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">local_east_m</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">local_north_m</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">local_up_m</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pitch_rad</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">roll_rad</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">yaw_rad</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pitch_variance_rad2</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">roll_variance_rad2</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">yaw_variance_rad2</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">covariance_en</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">east_sigma_m</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">north_sigma_m</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">up_sigma_m</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">position_rms</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hdop</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pdop</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vdop</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">correction_age_s</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">position_fix_type</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rtk_condition</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">published_horizontal_resolution_m</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">re_init</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vehicle_ref_pt</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">velocity_east_mps</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">velocity_north_mps</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">velocity_up_mps</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="camera-annotations">
+<span id="camera_annotations"></span><h3>camera_annotations<a class="headerlink" href="#camera-annotations" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">recording_id</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">camera_name</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">selected_time_of_day_ns</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">recording_offset_ns</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frame_index</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frame_id</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sample_kind</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">window_id</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">decoded_width</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decoded_height</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">semantic_fractions</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">drivable_fraction</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lane_marking_fraction</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">person_rider_fraction</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">two_wheeler_fraction</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">four_wheeler_fraction</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">building_fraction</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vegetation_fraction</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sky_fraction</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">depth_p10</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">depth_p50</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">depth_p90</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">weather_clear_probability</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weather_overcast_probability</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">weather_rain_probability</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weather_fog_probability</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">weather_low_light_probability</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weather_uncertain_mixed_probability</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">weather_label</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weather_confidence</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">weather_margin</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">weather_uncertain</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">luminance_mean</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">luminance_p05</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">luminance_p95</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">contrast_std</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">saturation_mean</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">laplacian_variance</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dark_fraction</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">overexposed_fraction</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="semantic-depth">
+<span id="semantic_depth"></span><h3>semantic_depth<a class="headerlink" href="#semantic-depth" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">recording_id</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">camera_name</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">selected_time_of_day_ns</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">recording_offset_ns</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frame_index</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frame_id</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">original_width</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">original_height</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">preview_width</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">preview_height</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">depth_min_m</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">depth_max_m</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">semantic_mask</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">depth_map</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="videos">
+<h3>videos<a class="headerlink" href="#videos" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">recording_id</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cam_front_video</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cam_front_left_video</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cam_front_right_video</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cam_front_tilted_video</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cam_rear_video</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cam_rear_left_video</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cam_rear_right_video</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cam_front_video_privacy_status</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cam_front_left_video_privacy_status</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cam_front_right_video_privacy_status</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cam_front_tilted_video_privacy_status</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cam_rear_video_privacy_status</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cam_rear_left_video_privacy_status</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cam_rear_right_video_privacy_status</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="source-tables">
+<h2>Source tables<a class="headerlink" href="#source-tables" title="Link to this heading"></a></h2>
+<p>See the <a class="reference internal" href="TABLE_COLUMN_DICTIONARY.html"><span class="std std-doc">column dictionary</span></a>, <a class="reference internal" href="CAMERA_EXTRINSICS.html"><span class="std std-doc">camera extrinsics</span></a>, and <a class="reference internal" href="DEVKIT_TIMING_POLICY.html"><span class="std std-doc">devkit timing and trimming policy</span></a>.</p>
+</section>
+<section id="scenario-annotation-tables">
+<h2>Scenario annotation tables<a class="headerlink" href="#scenario-annotation-tables" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/tree/main/data/annotations/scenario">Traffic and stop annotations</a> provide sampled-frame obstacle fractions, density tags, and GNSS braking-to-stop candidates. <code class="docutils literal notranslate"><span class="pre">stops.parquet</span></code> flags the sudden-stop subset with <code class="docutils literal notranslate"><span class="pre">is_sudden_stop_candidate</span></code>. <code class="docutils literal notranslate"><span class="pre">sudden_stops.parquet</span></code> provides the shorter-window evidence for that subset. <code class="docutils literal notranslate"><span class="pre">recording_coverage.parquet</span></code> records usable speed duration and both event counts per recording. See the <a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#stop-candidate-method">distribution methods</a> for thresholds and the <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/indus-ad.html#scenario-files">scenario files guide</a> for the time base and join keys.</p>
+<p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/tree/main/data/annotations/scenario">Obstacle coverage tables</a> add per-frame coverage in three estimated distance bands. Fractions use the full image as denominator. Join to the scenario tables by <code class="docutils literal notranslate"><span class="pre">recording_id</span></code>, <code class="docutils literal notranslate"><span class="pre">camera_name</span></code>, and <code class="docutils literal notranslate"><span class="pre">frame_id</span></code>. The CSV summaries report coverage by type and distance.</p>
+</section>
+<section id="sensor-timing-privacy-and-annotations">
+<h2>Sensor timing, privacy, and annotations<a class="headerlink" href="#sensor-timing-privacy-and-annotations" title="Link to this heading"></a></h2>
+<section id="timing-and-joins">
+<h3>Timing and joins<a class="headerlink" href="#timing-and-joins" title="Link to this heading"></a></h3>
+<p><strong>Devkit timing defaults for all recordings:</strong> cameras use payload <code class="docutils literal notranslate"><span class="pre">rec_timestamp</span></code> (<code class="docutils literal notranslate"><span class="pre">rec_time_offset_ns</span></code>); main <code class="docutils literal notranslate"><span class="pre">gnss</span></code> uses sensor <code class="docutils literal notranslate"><span class="pre">timestamp</span></code> (<code class="docutils literal notranslate"><span class="pre">time_offset_ns</span></code>). Untimed quality-flagged GNSS messages mark excluded gaps rather than rejecting an otherwise usable recording. Leading portions are trimmed from exports, internal gaps are excluded, and retained timestamps are unchanged. See <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DEVKIT_TIMING_POLICY.html">exact fields, verified missing messages and trimming policy</a>.</p>
+<p>Recording IDs and paths are date-free. Tables retain time-of-day nanoseconds and recording-relative offsets for alignment.</p>
+<p>The cameras use hardware triggering and record at about 10 FPS. Across 3,028,347 decoded camera groups, timestamp spread was 0.020 ms at the median and 0.025 ms at the 95th percentile. See the <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/SENSOR_AND_TIMING_CONVENTIONS.html">sensor reference</a>.</p>
+<p>The cadence and spread figures describe source per-camera timestamps; devkit synchronization and exported camera times use the recorded-camera field described above.</p>
+<p>Join by recording, camera identity, and compatible published timestamps, accounting for missing streams and gaps.</p>
+</section>
+<section id="gnss-privacy">
+<h3>GNSS privacy<a class="headerlink" href="#gnss-privacy" title="Link to this heading"></a></h3>
+<p>The combined GNSS Viewer contains <strong>15,317,896 <code class="docutils literal notranslate"><span class="pre">gnss</span></code> messages and 3,055,130 <code class="docutils literal notranslate"><span class="pre">rec_gnss</span></code> messages</strong>. For stream-specific rates and trajectories, use <code class="docutils literal notranslate"><span class="pre">data/tables/gnss/</span></code> and filter its <code class="docutils literal notranslate"><span class="pre">channel</span></code> column. The flattened Viewer omits this field.</p>
+<p>GNSS publication follows these rules:</p>
+<ul class="simple">
+<li><p>precise local ENU coordinates remain fully precise;</p></li>
+<li><p>global ENU and global latitude/longitude are published at approximately 1 m horizontal resolution;</p></li>
+<li><p>height is retained;</p></li>
+<li><p>sensor-quality and RTK diagnostics such as east/north sigma, position RMS, HDOP, and fix type are retained;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">published_horizontal_resolution_m</span></code> records the 1.0 m publication resolution;</p></li>
+<li><p>rows with missing source coordinate objects remain null and invalid—coordinates are never invented; <code class="docutils literal notranslate"><span class="pre">is_valid=false</span></code> can also occur on rows that still contain sensor-reported coordinates.</p></li>
+</ul>
+</section>
+<section id="camera-pseudo-labels">
+<h3>Camera pseudo-labels<a class="headerlink" href="#camera-pseudo-labels" title="Link to this heading"></a></h3>
+<p>The frame-label tables contain model-generated weak pseudo-labels and summary features, not human ground truth. They include semantic class fractions, metric-depth summaries, weather probabilities, image-quality values, timing/join keys, and archive members.</p>
+<p>See the <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/THIRD_PARTY_NOTICES.html">third-party notices</a> for upstream attribution and licensing.</p>
+</section>
+<section id="dense-archives">
+<h3>Dense archives<a class="headerlink" href="#dense-archives" title="Link to this heading"></a></h3>
+<p>The dense index maps frame rows to full-resolution semantic or depth members stored in TAR archives.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">semantic_depth</span></code> Viewer configuration provides 320×180 display previews for all 34,306 paired semantic masks and depth maps. The <code class="docutils literal notranslate"><span class="pre">semantic_mask</span></code> image column preserves class IDs as palette indices. The <code class="docutils literal notranslate"><span class="pre">depth_map</span></code> image column visualizes the normalized 16-bit map, while <code class="docutils literal notranslate"><span class="pre">depth_min_m</span></code> and <code class="docutils literal notranslate"><span class="pre">depth_max_m</span></code> give its corresponding metric range. These previews are for browsing—the authoritative 1280×720 <code class="docutils literal notranslate"><span class="pre">uint8</span></code> semantic masks and <code class="docutils literal notranslate"><span class="pre">uint16</span></code> depth maps remain in the dense TAR archives.</p>
+</section>
+<section id="camera-and-annotation-coverage">
+<h3>Camera and annotation coverage<a class="headerlink" href="#camera-and-annotation-coverage" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Camera</p></th>
+<th class="head text-right"><p>Recordings with video</p></th>
+<th class="head text-right"><p>Missing recordings</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cam_front</span></code></p></td>
+<td class="text-right"><p>1,469</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cam_front_left</span></code></p></td>
+<td class="text-right"><p>1,469</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cam_front_right</span></code></p></td>
+<td class="text-right"><p>1,469</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cam_front_tilted</span></code></p></td>
+<td class="text-right"><p>1,113</p></td>
+<td class="text-right"><p>356</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cam_rear</span></code></p></td>
+<td class="text-right"><p>1,469</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cam_rear_left</span></code></p></td>
+<td class="text-right"><p>1,469</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cam_rear_right</span></code></p></td>
+<td class="text-right"><p>1,469</p></td>
+<td class="text-right"><p>0</p></td>
+</tr>
+</tbody>
+</table>
+<p>Missing camera slots are null.</p>
+<p>The release has 34,306 sampled frame labels across 3,169 of 9,927 video streams, about 0.16% of estimated frames. The front camera accounts for 31,434 labels and has labels in every recording. Each label has a semantic and depth archive reference. See <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/blob/main/collateral/annotation-coverage.csv">per-stream coverage</a>, the <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/blob/main/collateral/annotation-coverage.json">audit summary</a>, and <a class="reference external" href="https://github.com/gagandeepreehal/indus-ad-devkit/blob/main/docs/annotation-coverage.md">join examples</a>.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="indus-ad-3d.html" class="btn btn-neutral float-left" title="INDUS-AD 3D: LiDAR companion to INDUS-AD" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="MONOCAM_DATASET_SCHEMA.html" class="btn btn-neutral float-right" title="INDUS-AD Monocam dataset schema" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

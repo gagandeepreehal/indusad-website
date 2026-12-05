@@ -1,0 +1,572 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INDUS-AD: Indian Dataset of Unstructured Urban Scenes for Autonomous Driving &mdash; INDUS-AD documentation  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/indus-docs.css?v=85fd2633" />
+
+  
+    <link rel="canonical" href="https://indusad.gagandeepreehal.com/docs/indus-ad.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=7f41d439"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="INDUS-AD Monocam: Single-Camera Driving Dataset" href="indus-ad-monocam.html" />
+    <link rel="prev" title="Documentation" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            INDUS-AD documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<p class="indus-site-link"><a href="../">INDUS-AD website</a></p>
+
+              <p class="caption" role="heading"><span class="caption-text">Data distributions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html">Distribution charts and methods</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Datasets</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">INDUS-AD</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#table-of-contents">README index</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#release-breakdown">Release breakdown</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#key-facts">Key facts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#comparison-with-major-public-driving-datasets">Comparison with major public driving datasets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#four-ways-to-work-with-indus-ad">Four ways to work with INDUS-AD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dataset-structure">Dataset structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#download-one-camera-video">Download one camera video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dataset-resources">Dataset resources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#data-distributions">Data distributions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scenario-files">Scenario files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sensor-mounting-geometry">Sensor mounting geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#bengaluru-coverage">Bengaluru coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#driving-condition-examples">Driving-condition examples</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#researcher-controlled-data-policy">Researcher-controlled data policy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dataset-viewer">Dataset Viewer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sensor-timing-privacy-and-annotations">Sensor timing, privacy, and annotations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#intended-uses">Intended uses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#limitations-and-responsible-use">Limitations and responsible use</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#license">License</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#citation">Citation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#authorship-and-maintenance">Authorship and maintenance</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-monocam.html">INDUS-AD Monocam</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-sample.html">INDUS-AD Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-3d.html">INDUS-AD 3D</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Technical reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="DATASET_SCHEMA.html">Dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MONOCAM_DATASET_SCHEMA.html">Monocam dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SAMPLE_DATASET_SCHEMA.html">Sample dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="LIDAR_DATASET_SCHEMA.html">3D dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TABLE_COLUMN_DICTIONARY.html">Column dictionary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SENSOR_AND_TIMING_CONVENTIONS.html">Sensor and timing conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SENSOR_MOUNTING_GEOMETRY.html">Sensor mounting geometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CAMERA_INTRINSICS.html">Camera intrinsics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CAMERA_EXTRINSICS.html">Camera extrinsics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="THIRD_PARTY_NOTICES.html">Third-party notices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DATASET_PRIVACY_AND_TAKEDOWN.html">Privacy and takedown</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Devkit</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="devkit-quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devkit-troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devkit-annotation-coverage.html">Annotation coverage and exact joins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEVKIT_TIMING_POLICY.html">Timing and trimming policy</a></li>
+</ul>
+
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">INDUS-AD documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">INDUS-AD: Indian Dataset of Unstructured Urban Scenes for Autonomous Driving</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="indus-ad-indian-dataset-of-unstructured-urban-scenes-for-autonomous-driving">
+<h1>INDUS-AD: Indian Dataset of Unstructured Urban Scenes for Autonomous Driving<a class="headerlink" href="#indus-ad-indian-dataset-of-unstructured-urban-scenes-for-autonomous-driving" title="Link to this heading"></a></h1>
+<p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad"><img alt="Hugging Face dataset downloads in the last 30 days" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fdatasets%2Fgagandeepreehal%2Findus-ad&amp;query=%24.downloads&amp;label=30-day%20downloads&amp;logo=huggingface&amp;color=yellow" /></a></p>
+<p><img alt="INDUS-AD overview graphic combining Bengaluru surround-camera imagery with current dataset scale: 1,469 recordings, 9,927 MP4s, 4.006 TB, and 85.31 recording-timeline hours." src="https://huggingface.co/datasets/gagandeepreehal/indus-ad-assets/resolve/main/assets/indus-ad-hero-v3.png" /></p>
+<p>INDUS-AD is the largest publicly available Indian autonomous driving datasets, contains 1,469 driving recordings from Bengaluru, India, spanning 85.31 recording hours. The 4.006 TB release includes 9,927 MP4s with face and plate blur, 588.57 hours summed across camera views, GNSS and calibration tables, and model-generated semantic and depth annotations.</p>
+<p><strong>The INDUS-AD package</strong> includes the main multi-camera release for surround video, GNSS, timing, and calibration. <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-monocam">INDUS-AD Monocam</a> contains single-camera drives, and <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-3d">INDUS-AD 3D</a> adds LiDAR scans from eight recordings shared with the main release. Together, the three releases cover <strong>1,565 distinct recordings and 88.24 recording hours</strong>. An <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-sample">eight-recording sample</a> is available separately.</p>
+<section id="table-of-contents">
+<span id="readme-index"></span><h2>README index<a class="headerlink" href="#table-of-contents" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad#readme-index">View the Hugging Face README</a>.</p>
+<ul class="simple">
+<li><p><strong>Start here</strong></p>
+<ul>
+<li><p><a class="reference internal" href="#release-breakdown">Release breakdown</a></p></li>
+<li><p><a class="reference internal" href="#download-the-sample">Download the sample</a></p></li>
+<li><p><a class="reference internal" href="#overview">Overview</a></p></li>
+<li><p><a class="reference internal" href="#key-facts">Key facts</a></p></li>
+<li><p><a class="reference internal" href="#comparison-with-major-public-driving-datasets">Dataset comparison</a></p></li>
+</ul>
+</li>
+<li><p><strong>Work with the data</strong></p>
+<ul>
+<li><p><a class="reference internal" href="#four-ways-to-work-with-indus-ad">Four ways to work</a></p></li>
+<li><p><a class="reference internal" href="#dataset-structure">Dataset structure</a></p></li>
+<li><p><a class="reference internal" href="#download-one-camera-video">Download one camera video</a></p></li>
+<li><p><a class="reference internal" href="#dataset-resources">Dataset resources</a></p></li>
+<li><p><a class="reference internal" href="#data-distributions">Data distributions</a></p></li>
+<li><p><a class="reference internal" href="#scenario-files">Scenario files</a></p></li>
+</ul>
+</li>
+<li><p><strong>Sensors and coverage</strong></p>
+<ul>
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/docs/SENSOR_AND_TIMING_CONVENTIONS.html#sensor-hardware">Sensor hardware and specifications</a></p></li>
+<li><p><a class="reference internal" href="#sensor-mounting-geometry">Sensor mounting geometry</a></p></li>
+<li><p><a class="reference internal" href="#bengaluru-coverage">Bengaluru coverage</a></p></li>
+<li><p><a class="reference internal" href="#driving-condition-examples">Driving-condition examples</a></p></li>
+</ul>
+</li>
+<li><p><strong>Research and data use</strong></p>
+<ul>
+<li><p><a class="reference internal" href="#researcher-controlled-data-policy">Researcher-controlled data policy</a></p></li>
+<li><p><a class="reference internal" href="#dataset-viewer">Dataset Viewer</a></p></li>
+<li><p><a class="reference internal" href="#sensor-timing-privacy-and-annotations">Timing, privacy, labels, and coverage</a></p></li>
+<li><p><a class="reference internal" href="#intended-uses">Intended uses</a></p></li>
+</ul>
+</li>
+<li><p><strong>Use, cite, and contact</strong></p>
+<ul>
+<li><p><a class="reference internal" href="#limitations-and-responsible-use">Limitations and responsible use</a></p></li>
+<li><p><a class="reference internal" href="#license">License</a></p></li>
+<li><p><a class="reference internal" href="#citation">Citation</a></p></li>
+<li><p><a class="reference internal" href="#authorship-and-maintenance">Authorship and maintenance</a></p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="release-breakdown">
+<h2>Release breakdown<a class="headerlink" href="#release-breakdown" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Release</p></th>
+<th class="head text-right"><p>Recordings</p></th>
+<th class="head text-right"><p>Recording hours</p></th>
+<th class="head text-right"><p>Camera MP4s</p></th>
+<th class="head text-right"><p>LiDAR scans</p></th>
+<th class="head text-right"><p>Published data</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad">INDUS-AD</a> · main multi-camera</p></td>
+<td class="text-right"><p>1,469</p></td>
+<td class="text-right"><p>85.31 h</p></td>
+<td class="text-right"><p>9,927</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>4.006 TB</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-monocam">INDUS-AD Monocam</a> · supplementary single-camera</p></td>
+<td class="text-right"><p>96</p></td>
+<td class="text-right"><p>2.93 h</p></td>
+<td class="text-right"><p>96</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>36.03 GB</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-3d">INDUS-AD 3D</a> · supplementary LiDAR</p></td>
+<td class="text-right"><p>8 shared</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>—</p></td>
+<td class="text-right"><p>76,052</p></td>
+<td class="text-right"><p>29.61 GB</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Combined total (all three releases)</strong></p></td>
+<td class="text-right"><p><strong>1,565</strong></p></td>
+<td class="text-right"><p><strong>88.24 h</strong></p></td>
+<td class="text-right"><p><strong>10,023</strong></p></td>
+<td class="text-right"><p><strong>76,052</strong></p></td>
+<td class="text-right"><p><strong>4.072 TB</strong></p></td>
+</tr>
+</tbody>
+</table>
+<p>The combined recording count and timeline count the eight shared 3D recordings once. The sample and raw archives are excluded.</p>
+<p id="download-the-sample"><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-sample">Download the public sample</a> for eight recordings, 55 camera videos, and matching GNSS, calibration, and sampled annotations (about 9.53 GB).</p>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/docs/">Website release guides</a>.</p>
+</section>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">recording_id</span></code> to join video, camera timing, calibration, GNSS, and annotations.</p>
+<p>The <a class="reference external" href="https://github.com/gagandeepreehal/indus-ad-devkit">INDUS-AD devkit</a> exports selected recordings to nuScenes format. The <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/devkit-quickstart.html">six-camera quickstart</a> uses one recording (about 209 MB) and exports 48 samples and 288 images. See the <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/blob/main/collateral/devkit-quickstart-acceptance.json">validation results</a>.</p>
+<p><img alt="Six front and rear camera views from the Bengaluru sample recording." src="https://indusad.gagandeepreehal.com/assets/six-camera-poster.jpg" /></p>
+<p><em>Six-camera surround view from Bengaluru.</em></p>
+<p>Recorded edge cases include two-wheelers filtering between auto-rickshaws near a bus on wet pavement at dusk, successive merges through barrier-lined work zones, and oncoming riders passing queues on streets narrowed by parked vehicles. Linked surround views and GNSS let researchers examine when an actor comes into view and how the recording vehicle moves during the interaction. These Bengaluru recordings complement global driving benchmarks with examples for evaluating perception and motion prediction in dense, mixed traffic.</p>
+</section>
+<section id="key-facts">
+<h2>Key facts<a class="headerlink" href="#key-facts" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head text-right"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Recordings / video Viewer rows</p></td>
+<td class="text-right"><p>1,469</p></td>
+</tr>
+<tr class="row-odd"><td><p>Camera MP4 files</p></td>
+<td class="text-right"><p>9,927</p></td>
+</tr>
+<tr class="row-even"><td><p>MP4 payload bytes</p></td>
+<td class="text-right"><p>3,956,842,789,114</p></td>
+</tr>
+<tr class="row-odd"><td><p>Approximate published repository size</p></td>
+<td class="text-right"><p>4.006 TB</p></td>
+</tr>
+<tr class="row-even"><td><p>Recording timeline (longest camera stream per recording)</p></td>
+<td class="text-right"><p>85:18:25.609 (85.31 hours)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Aggregate camera-view duration</p></td>
+<td class="text-right"><p>588:34:01.225 (588.57 hours)</p></td>
+</tr>
+<tr class="row-even"><td><p>Face/plate-blurred MP4 files</p></td>
+<td class="text-right"><p>9,927</p></td>
+</tr>
+<tr class="row-odd"><td><p>Named camera positions</p></td>
+<td class="text-right"><p>7</p></td>
+</tr>
+<tr class="row-even"><td><p>GNSS recording tables</p></td>
+<td class="text-right"><p>1,469</p></td>
+</tr>
+<tr class="row-odd"><td><p>Camera-frame tables</p></td>
+<td class="text-right"><p>9,927</p></td>
+</tr>
+<tr class="row-even"><td><p>Frame-label tables</p></td>
+<td class="text-right"><p>1,469</p></td>
+</tr>
+<tr class="row-odd"><td><p>Camera-annotation Viewer rows</p></td>
+<td class="text-right"><p>34,306</p></td>
+</tr>
+<tr class="row-even"><td><p>Semantic/depth Viewer rows</p></td>
+<td class="text-right"><p>34,306</p></td>
+</tr>
+<tr class="row-odd"><td><p>GNSS Viewer rows</p></td>
+<td class="text-right"><p>18,373,026</p></td>
+</tr>
+<tr class="row-even"><td><p>Dense-index tables</p></td>
+<td class="text-right"><p>69</p></td>
+</tr>
+<tr class="row-odd"><td><p>Dense depth archives</p></td>
+<td class="text-right"><p>68</p></td>
+</tr>
+<tr class="row-even"><td><p>Dense semantic archives</p></td>
+<td class="text-right"><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Authored benchmark split</p></td>
+<td class="text-right"><p>None</p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DATASET_SCHEMA.html">Dataset schema and coverage tables</a>.</p>
+</section>
+<section id="comparison-with-major-public-driving-datasets">
+<h2>Comparison with major public driving datasets<a class="headerlink" href="#comparison-with-major-public-driving-datasets" title="Link to this heading"></a></h2>
+<p>INDUS-AD is the largest Indian autonomous driving dataset by released recording duration among the Indian datasets compared. <a class="reference external" href="https://indusad.gagandeepreehal.com/#comparison">See the full comparison on the INDUS-AD website</a>.</p>
+</section>
+<section id="four-ways-to-work-with-indus-ad">
+<h2>Four ways to work with INDUS-AD<a class="headerlink" href="#four-ways-to-work-with-indus-ad" title="Link to this heading"></a></h2>
+<p><img alt="Four ways to work with INDUS-AD: browse the Dataset Viewer, download camera MP4s, read sensor tables, or retrieve dense annotations." src="https://indusad.gagandeepreehal.com/assets/diagrams/homepage-access-paths.webp?v=theme-spacing" /></p>
+<ul class="simple">
+<li><p><strong>Browse</strong> · Preview videos, sampled annotations, GNSS, and semantic and depth outputs in the <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/viewer">Dataset Viewer</a>.</p></li>
+<li><p><strong>Train</strong> · Choose the <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/tree/main/data/videos">camera MP4s</a> you need. Start with the <a class="reference internal" href="#download-one-camera-video">one-camera download example</a>.</p></li>
+<li><p><strong>Align</strong> · Join camera timing, pose, and calibration from the <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/tree/main/data/tables">normalized tables</a>. Use <code class="docutils literal notranslate"><span class="pre">recording_id</span></code> to match recordings across layers.</p></li>
+<li><p><strong>Analyze</strong> · Locate full-resolution semantic masks and depth maps through the <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/tree/main/data/annotations/camera/dense-index">dense annotation index</a>.</p></li>
+</ul>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/#get-started">Getting started guide</a>.</p>
+</section>
+<section id="dataset-structure">
+<h2>Dataset structure<a class="headerlink" href="#dataset-structure" title="Link to this heading"></a></h2>
+<p><img alt="Illustration of camera video, timing and calibration, GNSS and pose, semantic labels, and depth estimates linked by recording_id." src="https://indusad.gagandeepreehal.com/assets/diagrams/connected-layers.png" /></p>
+<p><strong>One recording, connected layers.</strong> Use <code class="docutils literal notranslate"><span class="pre">recording_id</span></code> to locate the video, timing, calibration, and GNSS for the same recording. Use camera and frame keys for sampled labels and depth estimates.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>data/
+  metadata.jsonl
+  manifests/
+    video-integrity.jsonl
+    video-privacy-release.json
+    quality-summary/
+      camera_duration_summary.csv
+      quality_summary_manifest.json
+  viewer/
+    camera-annotations/*.parquet
+    gnss/*.parquet
+    semantic-depth/*.parquet
+    videos/*.parquet
+  videos/
+    &lt;camera&gt;/&lt;two-hex-bucket&gt;/&lt;recording_id&gt;.mp4
+  tables/
+    auxiliary-messages/
+    calibrations/
+    camera-frames/
+    camera-messages/
+    gap-events/
+    gnss/
+    keyframes/
+    recording-metadata/
+    recording-quality-summary/
+    sync-groups/
+  annotations/scenario/
+  annotations/camera/
+    frame-labels/sample_group=&lt;group&gt;/
+    dense-index/
+    depth/
+    semantic/
+</pre></div>
+</div>
+<p>The date-free <code class="docutils literal notranslate"><span class="pre">recording_id</span></code> is the stable join key across video, GNSS, camera timing, frame labels, and dense archive indexes. The two-character video bucket is <code class="docutils literal notranslate"><span class="pre">sha256(recording_id)[:2]</span></code>; it is only a deterministic storage partition. Use <code class="docutils literal notranslate"><span class="pre">data/metadata.jsonl</span></code> rather than guessing paths.</p>
+<p>Annotation folders use <code class="docutils literal notranslate"><span class="pre">sample_group=train</span></code>, <code class="docutils literal notranslate"><span class="pre">sample_group=validation</span></code>, and <code class="docutils literal notranslate"><span class="pre">sample_group=test</span></code>. These and the legacy <code class="docutils literal notranslate"><span class="pre">split</span></code> column are sampling groups, not benchmark partitions. See the <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/blob/main/collateral/sample-group-path-migration.json">path migration map</a>.</p>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DATASET_SCHEMA.html#source-tables">Schema and source-table references</a>.</p>
+</section>
+<section id="download-one-camera-video">
+<h2>Download one camera video<a class="headerlink" href="#download-one-camera-video" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">huggingface_hub</span><span class="w"> </span><span class="kn">import</span> <span class="n">HfApi</span><span class="p">,</span> <span class="n">hf_hub_download</span>
+
+<span class="n">repo_id</span> <span class="o">=</span> <span class="s2">"gagandeepreehal/indus-ad"</span>
+<span class="n">revision</span> <span class="o">=</span> <span class="n">HfApi</span><span class="p">()</span><span class="o">.</span><span class="n">repo_info</span><span class="p">(</span>
+    <span class="n">repo_id</span><span class="p">,</span>
+    <span class="n">repo_type</span><span class="o">=</span><span class="s2">"dataset"</span><span class="p">,</span>
+    <span class="n">revision</span><span class="o">=</span><span class="s2">"main"</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">sha</span>
+<span class="n">recording_id</span> <span class="o">=</span> <span class="s2">"17-53-27.393-d655e06f8e7ee863e68443502137f2fe"</span>
+
+<span class="n">metadata_path</span> <span class="o">=</span> <span class="n">hf_hub_download</span><span class="p">(</span>
+    <span class="n">repo_id</span><span class="o">=</span><span class="n">repo_id</span><span class="p">,</span>
+    <span class="n">repo_type</span><span class="o">=</span><span class="s2">"dataset"</span><span class="p">,</span>
+    <span class="n">revision</span><span class="o">=</span><span class="n">revision</span><span class="p">,</span>
+    <span class="n">filename</span><span class="o">=</span><span class="s2">"data/metadata.jsonl"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">metadata_path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">stream</span><span class="p">:</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">line</span><span class="p">)</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">stream</span><span class="p">)</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">row</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span> <span class="k">if</span> <span class="n">row</span><span class="p">[</span><span class="s2">"recording_id"</span><span class="p">]</span> <span class="o">==</span> <span class="n">recording_id</span><span class="p">)</span>
+
+<span class="n">relative_path</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"cam_front_video_file_name"</span><span class="p">]</span>
+<span class="n">video_path</span> <span class="o">=</span> <span class="n">hf_hub_download</span><span class="p">(</span>
+    <span class="n">repo_id</span><span class="o">=</span><span class="n">repo_id</span><span class="p">,</span>
+    <span class="n">repo_type</span><span class="o">=</span><span class="s2">"dataset"</span><span class="p">,</span>
+    <span class="n">revision</span><span class="o">=</span><span class="n">revision</span><span class="p">,</span>
+    <span class="n">filename</span><span class="o">=</span><span class="sa">f</span><span class="s2">"data/</span><span class="si">{</span><span class="n">relative_path</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">video_path</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The example requires accepted gated access and a logged-in Hugging Face account. It resolves <code class="docutils literal notranslate"><span class="pre">main</span></code> once, then uses that immutable commit for both downloads. Replace <code class="docutils literal notranslate"><span class="pre">recording_id</span></code> with any value from <code class="docutils literal notranslate"><span class="pre">data/metadata.jsonl</span></code>. Download narrow file patterns rather than cloning the complete multi-terabyte repository.</p>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/docs/devkit-quickstart.html">Website devkit quickstart</a>.</p>
+</section>
+<section id="dataset-resources">
+<h2>Dataset resources<a class="headerlink" href="#dataset-resources" title="Link to this heading"></a></h2>
+<p>The following supporting resources are packaged with this dataset:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/blob/main/data/manifests/quality-summary/camera_duration_summary.csv">camera-duration evidence</a>;</p></li>
+<li><p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/blob/main/data/tables/recording-quality-summary/recording_quality_summary.parquet">recording-level quality summary</a> and its <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/blob/main/data/manifests/quality-summary/quality_summary_manifest.json">canonical integrity manifest</a>;</p></li>
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/docs/SENSOR_AND_TIMING_CONVENTIONS.html">sensor and timing conventions</a>, <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DATASET_SCHEMA.html">dataset schema and annotation coverage</a>, and <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/TABLE_COLUMN_DICTIONARY.html">source-table column dictionary</a>;</p></li>
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DATASET_PRIVACY_AND_TAKEDOWN.html">privacy and recording-level takedown policy</a>.</p></li>
+</ul>
+</section>
+<section id="data-distributions">
+<h2>Data distributions<a class="headerlink" href="#data-distributions" title="Link to this heading"></a></h2>
+<span id="traffic-density-and-sudden-stop-tags"></span><span id="traffic-density-and-stop-candidates"></span><ul class="simple" id="obstacle-type-and-distance">
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#distribution-length">Recording length</a></p></li>
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#indus-ad-camera-conditions">Weather and visibility</a></p></li>
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#indus-ad-traffic-density">Traffic density</a></p></li>
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#obstacle-types-and-depth">Obstacle types and distance</a></p></li>
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#distribution-gnss">Roads, time of day, and vehicle motion</a></p></li>
+<li><p><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#multicam-stop-candidates">Braking and stops</a></p></li>
+</ul>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/#data-distributions">Homepage overview</a> · <a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html">All charts</a> · <a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#distribution-methodology">Analysis methods</a> · <a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#monocam-distributions">Monocam distributions</a></p>
+</section>
+<section id="scenario-files">
+<h2>Scenario files<a class="headerlink" href="#scenario-files" title="Link to this heading"></a></h2>
+<p>The <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/tree/main/data/annotations/scenario">scenario annotations</a> contain traffic density and obstacle coverage for sampled frames, plus GNSS-derived braking and sudden-stop candidates.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Table</p></th>
+<th class="head"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/blob/main/data/annotations/scenario/traffic_density.parquet">traffic_density.parquet</a></p></td>
+<td><p>Obstacle-pixel fractions by group, total coverage, and density tag per sampled frame</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/blob/main/data/annotations/scenario/stops.parquet">stops.parquet</a></p></td>
+<td><p>Braking-to-stop candidates with a flag for the sudden-stop subset</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/blob/main/data/annotations/scenario/sudden_stops.parquet">sudden_stops.parquet</a></p></td>
+<td><p>Sudden-stop candidates with evidence from the two-second approach window</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/blob/main/data/annotations/scenario/recording_coverage.parquet">recording_coverage.parquet</a></p></td>
+<td><p>Per-recording camera-label counts, usable GNSS speed duration, and separate event counts</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/blob/main/data/annotations/scenario/traffic_and_stops_manifest.json">Traffic and stops manifest</a></p></td>
+<td><p>Rule parameters, input revision, aggregate counts, and file hashes</p></td>
+</tr>
+</tbody>
+</table>
+<p>Join camera rows to the sampled frame labels by <code class="docutils literal notranslate"><span class="pre">recording_id</span></code>, <code class="docutils literal notranslate"><span class="pre">camera_name</span></code>, and <code class="docutils literal notranslate"><span class="pre">frame_id</span></code>. Join stop candidates and coverage by <code class="docutils literal notranslate"><span class="pre">recording_id</span></code>. Event time is in the normalized GNSS payload offset namespace.</p>
+<p><a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/blob/main/data/annotations/scenario/obstacle_coverage.parquet">Per-frame obstacle coverage</a> · <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/blob/main/data/annotations/scenario/obstacle_type.csv">By obstacle type</a> · <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/blob/main/data/annotations/scenario/obstacle_distance.csv">By estimated distance</a> · <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/blob/main/data/annotations/scenario/obstacle_type_and_distance.csv">By type and distance</a> · <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/blob/main/data/annotations/scenario/obstacle_coverage_manifest.json">Obstacle coverage manifest</a></p>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DATASET_SCHEMA.html#scenario-annotation-tables">Scenario annotation schema</a>.</p>
+</section>
+<section id="sensor-mounting-geometry">
+<h2>Sensor mounting geometry<a class="headerlink" href="#sensor-mounting-geometry" title="Link to this heading"></a></h2>
+<p>The rig uses Sensing World H120UA cameras, a Trimble BX992 with two LV59 antennas and RTK corrections, and an Ouster OS1-128 Rev7 LiDAR. See the <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/SENSOR_AND_TIMING_CONVENTIONS.html#sensor-hardware">sensor specifications and camera–GNSS timing</a>.</p>
+<p><img alt="Illustrative vehicle layout showing seven camera positions and an Ouster OS1-128 LiDAR." src="https://indusad.gagandeepreehal.com/assets/diagrams/sensor-layout.png" /></p>
+<p>The diagram shows the seven-camera rig and LiDAR mount. It uses a rear-right yaw of +118.5°, while the calibrated overlay uses +117.5°. LiDAR scans are available in <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-3d">INDUS-AD 3D</a>.</p>
+<p>The <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/SENSOR_MOUNTING_GEOMETRY.html">mounting reference</a> and <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/blob/main/collateral/sensor_mounting_geometry.json">JSON</a> list camera positions, rig IMU and LiDAR offsets, ground heights, and Rx/Rz rotations. Positions use metres relative to <code class="docutils literal notranslate"><span class="pre">cam_front</span></code>, with Y forward, Z up, and positive X on the left. Use the recorded calibration tables for optical-frame projection.</p>
+</section>
+<section id="bengaluru-coverage">
+<h2>Bengaluru coverage<a class="headerlink" href="#bengaluru-coverage" title="Link to this heading"></a></h2>
+<p><img alt="Static route-density map of Bengaluru and surrounding road corridors." src="https://indusad.gagandeepreehal.com/assets/coverage-map/overview.png" /></p>
+<p>The recordings span Bengaluru (Bangalore). Brighter map areas show greater recording concentration.</p>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/#coverage">Website coverage map</a>.</p>
+</section>
+<section id="driving-condition-examples">
+<h2>Driving-condition examples<a class="headerlink" href="#driving-condition-examples" title="Link to this heading"></a></h2>
+<p><img alt="Four recorded road examples showing clear, overcast, wet-road, and low-light scenes." src="https://indusad.gagandeepreehal.com/assets/driving-conditions.png" /></p>
+<p>Selected frames illustrate clear, overcast, wet-road, and low-light conditions. Condition labels are machine-generated.</p>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html#weather-method">Weather and visibility method</a>.</p>
+</section>
+<section id="researcher-controlled-data-policy">
+<h2>Researcher-controlled data policy<a class="headerlink" href="#researcher-controlled-data-policy" title="Link to this heading"></a></h2>
+<p><img alt="Research workflow linking the published data, frame selection, timing and split policies, and a reproducible export." src="https://indusad.gagandeepreehal.com/assets/diagrams/homepage-research-workflow.webp?v=theme-spacing" /></p>
+<p>Select the published layers and define the sampling, synchronization, and partition policy for your research task.</p>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DEVKIT_TIMING_POLICY.html">Devkit timing and trimming policy</a>.</p>
+</section>
+<section id="dataset-viewer">
+<h2>Dataset Viewer<a class="headerlink" href="#dataset-viewer" title="Link to this heading"></a></h2>
+<p>The Viewer has four separate configurations so rows with different meanings are never flattened into one table:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">videos</span></code> (default): one row per recording with <code class="docutils literal notranslate"><span class="pre">recording_id</span></code> and seven camera video columns;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">camera_annotations</span></code>: one row per sampled camera frame with semantic, depth, weather, and image-quality pseudo-label fields;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gnss</span></code>: one row per GNSS message with timing, privacy-transformed coordinates, motion, orientation, validity, and RTK/accuracy fields;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">semantic_depth</span></code>: one row per sampled camera frame with a colorized semantic-mask preview, a colorized metric-depth preview, exact join keys, and the per-frame depth range in meters.</p></li>
+</ul>
+<p>Video checksums are available in <code class="docutils literal notranslate"><span class="pre">data/manifests/video-integrity.jsonl</span></code>.</p>
+<p>Missing tilted-camera values remain null. Video paths in <code class="docutils literal notranslate"><span class="pre">data/metadata.jsonl</span></code> are relative to <code class="docutils literal notranslate"><span class="pre">data/</span></code>.</p>
+<p>The Viewer’s technical <code class="docutils literal notranslate"><span class="pre">train</span></code> label is retained for API compatibility; researchers define their evaluation partitions.</p>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DATASET_SCHEMA.html#viewer-columns">Viewer column definitions</a>.</p>
+</section>
+<section id="sensor-timing-privacy-and-annotations">
+<h2>Sensor timing, privacy, and annotations<a class="headerlink" href="#sensor-timing-privacy-and-annotations" title="Link to this heading"></a></h2>
+<span id="camera-pseudo-labels-and-dense-archives"></span><span id="timing-joins-and-gnss-privacy-transformation"></span><span id="camera-coverage"></span><ul class="simple" id="annotation-coverage-and-interpretation">
+<li><p><strong>Timing and joins</strong> · Join by recording ID, then use the published camera and GNSS timestamps for alignment. <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DATASET_SCHEMA.html#timing-and-joins">Technical details</a>.</p></li>
+<li><p><strong>GNSS privacy</strong> · Global horizontal positions are published at about 1 m resolution. Local ENU and height are retained. <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DATASET_SCHEMA.html#gnss-privacy">Technical details</a>.</p></li>
+<li><p><strong>Camera pseudo-labels</strong> · Sampled frames include model-generated semantic, depth, weather, and image-quality labels. <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DATASET_SCHEMA.html#camera-pseudo-labels">Technical details</a>.</p></li>
+<li><p><strong>Dense archives</strong> · Find full-resolution semantic masks and depth maps through the dense index. <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DATASET_SCHEMA.html#dense-archives">Technical details</a>.</p></li>
+<li><p><strong>Camera and annotation coverage</strong> · Six surround cameras cover all 1,469 recordings. Sampled labels cover 3,169 video streams. <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DATASET_SCHEMA.html#camera-and-annotation-coverage">Technical details</a>.</p></li>
+</ul>
+</section>
+<section id="intended-uses">
+<h2>Intended uses<a class="headerlink" href="#intended-uses" title="Link to this heading"></a></h2>
+<p>Appropriate non-commercial uses include end-to-end trajectory research with carefully derived pose-based future-motion targets; video foundation models and world models; camera perception and representation learning; temporal and cross-camera synchronization; GNSS/pose alignment; localization experiments; calibration; data-quality tooling; teaching; and research demonstrations.</p>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/#research">Explore the research use cases on the website</a>.</p>
+</section>
+<section id="limitations-and-responsible-use">
+<h2>Limitations and responsible use<a class="headerlink" href="#limitations-and-responsible-use" title="Link to this heading"></a></h2>
+<p>Sensor coverage varies by recording. Automated blur can miss faces or plates, and trajectories can reveal routes. The release is intended for research.</p>
+<p>Do not use the data to re-identify or track individuals or expose sensitive locations.</p>
+<p>For a privacy or takedown report, email <a class="reference external" href="mailto:indus-ad&#37;&#52;&#48;gagandeepreehal&#46;com">indus-ad<span>&#64;</span>gagandeepreehal<span>&#46;</span>com</a> with the subject <code class="docutils literal notranslate"><span class="pre">Dataset</span> <span class="pre">privacy</span> <span class="pre">or</span> <span class="pre">takedown</span> <span class="pre">request</span></code>. Include the dataset name and the <code class="docutils literal notranslate"><span class="pre">recording_id</span></code> or file path, if available.</p>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DATASET_PRIVACY_AND_TAKEDOWN.html">Privacy and takedown policy</a>.</p>
+</section>
+<section id="license">
+<h2>License<a class="headerlink" href="#license" title="Link to this heading"></a></h2>
+<p>Licensed under <a class="reference external" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Credit the source and indicate changes. Commercial use is prohibited.</p>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/#licensing">Website licensing information</a>.</p>
+</section>
+<section id="citation">
+<h2>Citation<a class="headerlink" href="#citation" title="Link to this heading"></a></h2>
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@dataset</span><span class="p">{</span><span class="nl">indus_ad_2026</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{Gagandeep Reehal}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{INDUS-AD: Indian Dataset of Unstructured Urban Scenes for Autonomous Driving}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w">      </span><span class="p">=</span><span class="w"> </span><span class="s">{2026}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">publisher</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Gagandeep Reehal}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">url</span><span class="w">       </span><span class="p">=</span><span class="w"> </span><span class="s">{https://huggingface.co/datasets/gagandeepreehal/indus-ad}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/#citation">Website citations and BibTeX</a>.</p>
+</section>
+<section id="authorship-and-maintenance">
+<h2>Authorship and maintenance<a class="headerlink" href="#authorship-and-maintenance" title="Link to this heading"></a></h2>
+<p><strong>Author and publisher: Gagandeep Reehal.</strong></p>
+<p>Use the <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad/discussions">repository discussions</a> for non-sensitive questions and corrections. Use the private contact route above for privacy and takedown reports.</p>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/#contact">Website contact details</a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="indus-ad-monocam.html" class="btn btn-neutral float-right" title="INDUS-AD Monocam: Single-Camera Driving Dataset" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

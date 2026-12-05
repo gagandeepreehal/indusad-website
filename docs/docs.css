@@ -1,0 +1,34 @@
+.docs-contents {
+  border-block: 1px solid var(--line);
+  margin-block: 1.75rem;
+  padding-block: 0.75rem;
+}
+
+.docs-contents h2 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.docs-contents > ul {
+  column-width: 14rem;
+  padding-left: 1.25rem;
+}
+
+.docs-contents li {
+  break-inside: avoid;
+}
+
+.doc-page img {
+  max-width: 100%;
+  height: auto;
+}
+
+.doc-page table {
+  display: block;
+  overflow-x: auto;
+}
+
+.docs-contents li > ul {
+  margin-block: 0.35rem 0.75rem;
+  padding-left: 1.1rem;
+}

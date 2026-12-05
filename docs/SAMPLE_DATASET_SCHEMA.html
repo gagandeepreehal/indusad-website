@@ -1,0 +1,237 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INDUS-AD Sample dataset schema &mdash; INDUS-AD documentation  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/indus-docs.css?v=85fd2633" />
+
+  
+    <link rel="canonical" href="https://indusad.gagandeepreehal.com/docs/SAMPLE_DATASET_SCHEMA.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=7f41d439"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="INDUS-AD 3D dataset schema" href="LIDAR_DATASET_SCHEMA.html" />
+    <link rel="prev" title="INDUS-AD Monocam dataset schema" href="MONOCAM_DATASET_SCHEMA.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            INDUS-AD documentation
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<p class="indus-site-link"><a href="../">INDUS-AD website</a></p>
+
+              <p class="caption" role="heading"><span class="caption-text">Data distributions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference external" href="https://indusad.gagandeepreehal.com/distributions.html">Distribution charts and methods</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Datasets</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad.html">INDUS-AD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-monocam.html">INDUS-AD Monocam</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-sample.html">INDUS-AD Sample</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indus-ad-3d.html">INDUS-AD 3D</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Technical reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="DATASET_SCHEMA.html">Dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="MONOCAM_DATASET_SCHEMA.html">Monocam dataset schema</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Sample dataset schema</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#selection-and-coverage">Selection and coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#file-layout-and-manifests">File layout and manifests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dataset-viewer">Dataset Viewer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#timing-and-joins">Timing and joins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gnss-privacy">GNSS privacy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#camera-annotations-and-dense-archives">Camera annotations and dense archives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#preview-workflow">Preview workflow</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="LIDAR_DATASET_SCHEMA.html">3D dataset schema</a></li>
+<li class="toctree-l1"><a class="reference internal" href="TABLE_COLUMN_DICTIONARY.html">Column dictionary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SENSOR_AND_TIMING_CONVENTIONS.html">Sensor and timing conventions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SENSOR_MOUNTING_GEOMETRY.html">Sensor mounting geometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CAMERA_INTRINSICS.html">Camera intrinsics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CAMERA_EXTRINSICS.html">Camera extrinsics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="THIRD_PARTY_NOTICES.html">Third-party notices</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DATASET_PRIVACY_AND_TAKEDOWN.html">Privacy and takedown</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Devkit</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="devkit-quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devkit-troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="devkit-annotation-coverage.html">Annotation coverage and exact joins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="DEVKIT_TIMING_POLICY.html">Timing and trimming policy</a></li>
+</ul>
+
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">INDUS-AD documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">INDUS-AD Sample dataset schema</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="indus-ad-sample-dataset-schema">
+<h1>INDUS-AD Sample dataset schema<a class="headerlink" href="#indus-ad-sample-dataset-schema" title="Link to this heading"></a></h1>
+<p>The sample uses the <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DATASET_SCHEMA.html">Multicam table schemas</a> and preserves the original recording IDs. See the <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/indus-ad-sample.html">sample README</a> for access and download instructions.</p>
+<section id="selection-and-coverage">
+<h2>Selection and coverage<a class="headerlink" href="#selection-and-coverage" title="Link to this heading"></a></h2>
+<p>Eight complete recordings were selected for download size, six-camera coverage, sampled multi-camera labels, and a range of times of day. The selection is suited to testing workflows. Model weather labels were used in selection. See the <a class="reference external" href="https://huggingface.co/datasets/gagandeepreehal/indus-ad-sample/blob/main/sample-manifest.json">sample manifest</a> for the recording IDs and selection method.</p>
+<p>All eight recordings include six surround cameras. Seven include the tilted-front camera. The sample contains 55 videos, 60,224 GNSS messages, and 140 sampled frames with 140 semantic masks and 140 depth maps.</p>
+</section>
+<section id="file-layout-and-manifests">
+<h2>File layout and manifests<a class="headerlink" href="#file-layout-and-manifests" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Location</p></th>
+<th class="head"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sample-manifest.json</span></code></p></td>
+<td><p>Recording IDs, snapshot provenance, and dataset file sizes and SHA-256 checksums</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data/metadata.jsonl</span></code></p></td>
+<td><p>Recording-level rows with camera MP4 paths relative to <code class="docutils literal notranslate"><span class="pre">data/</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data/videos/&lt;camera&gt;/&lt;bucket&gt;/&lt;recording_id&gt;.mp4</span></code></p></td>
+<td><p>Face- and plate-blurred camera video</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data/tables/</span></code></p></td>
+<td><p>Camera frames, camera messages, calibration, GNSS, gap events, sync groups, and recording metadata</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">data/annotations/camera/</span></code></p></td>
+<td><p>Frame labels, dense index, semantic masks, and depth maps</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data/viewer/</span></code></p></td>
+<td><p>Parquet tables behind the Viewer configurations</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">examples/quickstart.py</span></code></p></td>
+<td><p>Front-camera or six-view preview from a local download</p></td>
+</tr>
+</tbody>
+</table>
+<p>The manifest records the parent revision at the time the sample was assembled. Use the sample’s own files to reproduce the preview.</p>
+</section>
+<section id="dataset-viewer">
+<h2>Dataset Viewer<a class="headerlink" href="#dataset-viewer" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Configuration</p></th>
+<th class="head"><p>Row represents</p></th>
+<th class="head"><p>Join keys or role</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">videos</span></code></p></td>
+<td><p>Recording</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">recording_id</span></code> and available camera video columns</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">camera_annotations</span></code></p></td>
+<td><p>Sampled camera frame</p></td>
+<td><p>Recording, camera, frame ID, and recording-relative time</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gnss</span></code></p></td>
+<td><p>GNSS message</p></td>
+<td><p>Recording, timing, pose, motion, and accuracy fields</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">semantic_depth</span></code></p></td>
+<td><p>Sampled camera frame</p></td>
+<td><p>Recording, camera and frame keys, previews, and estimated depth range</p></td>
+</tr>
+</tbody>
+</table>
+<p>The split name <code class="docutils literal notranslate"><span class="pre">train</span></code> and the <code class="docutils literal notranslate"><span class="pre">sample_group</span></code> directories label publication and annotation sampling. Define recording-level partitions for experiments. See <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DATASET_SCHEMA.html#viewer-columns">Multicam Viewer field definitions</a>.</p>
+</section>
+<section id="timing-and-joins">
+<h2>Timing and joins<a class="headerlink" href="#timing-and-joins" title="Link to this heading"></a></h2>
+<p>Join recording-level files by <code class="docutils literal notranslate"><span class="pre">recording_id</span></code>. To join a sampled camera label, use the recording ID, camera name, and frame identity. For camera-to-pose alignment, use camera <code class="docutils literal notranslate"><span class="pre">rec_time_offset_ns</span></code> and main GNSS sensor <code class="docutils literal notranslate"><span class="pre">time_offset_ns</span></code>. Check timestamps and validity before interpolation. See the <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DEVKIT_TIMING_POLICY.html">timing and trimming policy</a>.</p>
+</section>
+<section id="gnss-privacy">
+<h2>GNSS privacy<a class="headerlink" href="#gnss-privacy" title="Link to this heading"></a></h2>
+<p>The source GNSS Parquet retains <code class="docutils literal notranslate"><span class="pre">channel</span></code>. Filter for <code class="docutils literal notranslate"><span class="pre">gnss</span></code> or <code class="docutils literal notranslate"><span class="pre">rec_gnss</span></code> as required. The sample retains the parent release’s privacy transformation, including global horizontal coordinates published at about 1 m resolution and recording-local ENU values. See <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DATASET_SCHEMA.html#gnss-privacy">GNSS privacy details</a>.</p>
+</section>
+<section id="camera-annotations-and-dense-archives">
+<h2>Camera annotations and dense archives<a class="headerlink" href="#camera-annotations-and-dense-archives" title="Link to this heading"></a></h2>
+<p>Sampled frames have model-generated semantic, depth, weather, and image-quality labels. Use the dense index under <code class="docutils literal notranslate"><span class="pre">data/annotations/camera/dense-index/</span></code> to resolve the archive path and exact member name. Viewer previews are intended for browsing. Use per-recording calibrations and the <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/SENSOR_AND_TIMING_CONVENTIONS.html#sensor-hardware">parent sensor specifications</a> for geometric work.</p>
+</section>
+<section id="preview-workflow">
+<h2>Preview workflow<a class="headerlink" href="#preview-workflow" title="Link to this heading"></a></h2>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/docs/indus-ad-sample.html#download-one-camera-video">Download the preview inputs</a> after access is approved. The script reads the local metadata, the selected recording’s GNSS table, the camera-annotation Viewer table, and the requested MP4s. It uses <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code> to extract a frame five seconds into each video and combines the decoded images in <code class="docutils literal notranslate"><span class="pre">sample-preview/preview.jpg</span></code>. Use <code class="docutils literal notranslate"><span class="pre">--surround</span></code> to assemble six views. Use the published timestamps for temporal joins.</p>
+<p><a class="reference external" href="https://indusad.gagandeepreehal.com/docs/DATASET_PRIVACY_AND_TAKEDOWN.html">Privacy and takedown policy</a> · <a class="reference external" href="https://indusad.gagandeepreehal.com/docs/THIRD_PARTY_NOTICES.html">Third-party notices</a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="MONOCAM_DATASET_SCHEMA.html" class="btn btn-neutral float-left" title="INDUS-AD Monocam dataset schema" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="LIDAR_DATASET_SCHEMA.html" class="btn btn-neutral float-right" title="INDUS-AD 3D dataset schema" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

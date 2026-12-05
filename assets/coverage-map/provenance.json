@@ -1,0 +1,650 @@
+{
+  "method": "All published Viewer GNSS rows from both releases; all validity flags included; finite WGS84 coordinates within global ranges, excluding (0,0). Counts aggregated by nearest 0.001 degree cell.",
+  "unit": "GNSS message rows with usable coordinates",
+  "grid_degrees": 0.001,
+  "display": "Square-root count intensity, smoothed by Leaflet.heat. Message density depends on sampling rate and time spent in each cell.",
+  "sources": {
+    "indus-ad": {
+      "revision": "118047b0245127457c9f8214b9bf1006f28004d4",
+      "source_directory": "data/viewer/gnss",
+      "shards": 16,
+      "recordings": 1469,
+      "recordings_with_valid_positions": 1441,
+      "recordings_without_valid_positions": [
+        "11-15-43.896-052d9237d3b110a1f23739182b02c144",
+        "11-44-45.294-967458c273a1534a9b0929214d9b5c94",
+        "11-56-01.599-eacd6beefd5e2cb5b4494472d9fb2ef6",
+        "12-13-08.428-1493d16cf3d0ef807a6b945cd6f24606",
+        "12-23-58.907-5b2d8292d3067cea9c063d5a46be9ce4",
+        "12-30-18.399-47b277c150568e479f986ff326aa71e1",
+        "12-37-05.697-9199018019ba07ca673facaa8ccab518",
+        "12-39-27.279-eea67f4f5d29abf4b125d0e2836a99d0",
+        "12-56-20.047-01b4cfc9da8d28f9230f8c5bfcf808ba",
+        "13-13-15.388-e2bdbc5496809be42479abbe856da0fb",
+        "13-22-53.489-9e626882ffa71a46c968f49cb5911385",
+        "13-31-37.801-c9e75e6f86a6ffb8d67f0e8c411284a1",
+        "14-12-27.388-8262c1c80441ad4220cb03ce1850f9e8",
+        "14-35-20.395-72b7de1a606243a5c527c7298d9b6873",
+        "14-45-48.046-50e052faad2ec46c75120793cb6f8250",
+        "14-49-58.872-0111d3b0e1d2281c201618d7ddfc3e64",
+        "15-24-43.037-444e7b9859de8588cd583c82677ddef3",
+        "15-26-01.031-b445d38d2a5f44cb0916712361c9bdb7",
+        "15-59-06.613-79f84f682c48af5b496717339eca0982",
+        "16-02-39.008-40d50fe0ca90fa30ca06abd840970e81",
+        "16-05-08.768-87ff88be637e5ef33457f3eb44bb2d0e",
+        "16-06-45.202-ebfdfce5cf9b3238c244856fb0e6080d",
+        "16-12-37.433-dd76ec905ae42b971b20964affd262c7",
+        "17-10-02.892-96575fc660bd45622f2c204dc651dd02",
+        "18-06-48.917-eab5dc71e39555ff288d1e212c7d6d6c",
+        "20-34-07.922-5a7fb185284fd597d6c1d3c67628499e",
+        "21-05-23.929-12694548cea529053fb7188b59ce3094",
+        "21-25-29.429-8f00a918f681d75cfd11bac7406dca89"
+      ],
+      "rows_scanned": 18373026,
+      "mapped_position_rows": 18367399,
+      "valid_position_rows": 14885903,
+      "included_invalid_or_missing_validity_rows": 3481496,
+      "recordings_with_mapped_positions": 1469,
+      "invalid_or_missing_validity_rows": 3487123,
+      "excluded_unusable_coordinate_rows": 5627,
+      "occupied_cells": 5417,
+      "inputs": [
+        {
+          "path": "data/viewer/gnss/part-0.parquet",
+          "bytes": 118895833,
+          "sha256": "071c8badc9929f076edeaadd6c73dc4b62adfbae5650260c1943460f8ad922f4"
+        },
+        {
+          "path": "data/viewer/gnss/part-1.parquet",
+          "bytes": 50231128,
+          "sha256": "56baeb951ad615f89ea0e43cc30a7111f28debb2375daaff8f7d5bbd0a9cc080"
+        },
+        {
+          "path": "data/viewer/gnss/part-2.parquet",
+          "bytes": 87315611,
+          "sha256": "2090f5518c453b5206764b9b63b23f682d433c294d1c1ceabf0f7ab3af43f74b"
+        },
+        {
+          "path": "data/viewer/gnss/part-3.parquet",
+          "bytes": 130270002,
+          "sha256": "6d4db571a57d9f62567eff267bc87d49afe72bcd14935a9e0b26573deac019b7"
+        },
+        {
+          "path": "data/viewer/gnss/part-4.parquet",
+          "bytes": 37791863,
+          "sha256": "a086c79b3568f37c637389184db32750a082864e25ad5fe1e1cf362259213e86"
+        },
+        {
+          "path": "data/viewer/gnss/part-5.parquet",
+          "bytes": 119947557,
+          "sha256": "eef385de25f140c5ea155d91c0089d50434968d89493e90e4c4d74de699bdbf1"
+        },
+        {
+          "path": "data/viewer/gnss/part-6.parquet",
+          "bytes": 88780028,
+          "sha256": "3b491230893617851f1ae87e5d86de5cdb783b7210c76bac1370e6d87b0124d6"
+        },
+        {
+          "path": "data/viewer/gnss/part-7.parquet",
+          "bytes": 96759357,
+          "sha256": "4e28271a0a7d6c3ae06f246f4020db71f639ad635788183b5edb4c9f60d62ae2"
+        },
+        {
+          "path": "data/viewer/gnss/part-8.parquet",
+          "bytes": 155873759,
+          "sha256": "2cc97663dfa92d3062b40f815abe59841b32854ca47b8549a6e72a377d4e5e09"
+        },
+        {
+          "path": "data/viewer/gnss/part-9.parquet",
+          "bytes": 133657266,
+          "sha256": "633bec2473c82dabcefaa46495ecf85e5e234c220418965fa4b5dc21049a83a4"
+        },
+        {
+          "path": "data/viewer/gnss/part-a.parquet",
+          "bytes": 111090358,
+          "sha256": "f089ff9ef02edc0e0b4599ce52c952136f3c1234d4241f0d8edfd74897998c69"
+        },
+        {
+          "path": "data/viewer/gnss/part-b.parquet",
+          "bytes": 109807579,
+          "sha256": "664ec90b32e5b559506379a243414a155a4b6cae4d9a75239839c9d108a139fd"
+        },
+        {
+          "path": "data/viewer/gnss/part-c.parquet",
+          "bytes": 111880376,
+          "sha256": "89896e02fe0367d7e3b2741dbc9ee47c8d1f064bc3c1a5046983aeca0b563dfb"
+        },
+        {
+          "path": "data/viewer/gnss/part-d.parquet",
+          "bytes": 140157656,
+          "sha256": "d2567ba92489d6ca918056700400c3632ba790d0772452df39c532958455934b"
+        },
+        {
+          "path": "data/viewer/gnss/part-e.parquet",
+          "bytes": 94263553,
+          "sha256": "533a7abaeda04d99e04cadc285bd819aed9016b5e9c1f1c72d8d9466e36f03df"
+        },
+        {
+          "path": "data/viewer/gnss/part-f.parquet",
+          "bytes": 42759775,
+          "sha256": "07a82f0397b1996113e854925aa66f8918551b9a5225d08725650458e6fbeb50"
+        }
+      ]
+    },
+    "indus-ad-monocam": {
+      "revision": "0b8835f6b94c1f7b031370ee0cb8bad9e375dfa6",
+      "source_directory": "data/viewer/gnss",
+      "shards": 96,
+      "recordings": 96,
+      "recordings_with_valid_positions": 84,
+      "recordings_without_valid_positions": [
+        "2d0a5725c604d53e302e0344",
+        "3e6c57a503bc7807c18e4c82",
+        "422ab376f990445717409d1b",
+        "461361ba7879d70d392b3538",
+        "665ae50a47c883b71edebdd3",
+        "6d8cfc078cfd62fc87ccd82e",
+        "707674d3bf4f33dac5d837d6",
+        "9680e8ac8229e6968fce773a",
+        "db5dc0dec99a72cfb8f50977",
+        "e3ae471a835f9c8c904d81e9",
+        "ec918db761263c29b3c140a8",
+        "f62f574bbe87b31ab99b9d0e"
+      ],
+      "rows_scanned": 634185,
+      "mapped_position_rows": 634185,
+      "valid_position_rows": 414653,
+      "included_invalid_or_missing_validity_rows": 219532,
+      "recordings_with_mapped_positions": 96,
+      "invalid_or_missing_validity_rows": 219532,
+      "excluded_unusable_coordinate_rows": 0,
+      "occupied_cells": 367,
+      "inputs": [
+        {
+          "path": "data/viewer/gnss/part-00000.parquet",
+          "bytes": 172041,
+          "sha256": "ca1e26c6cd8379817301344fe8f03b16764caaf34641152d616ce1af96d2c475"
+        },
+        {
+          "path": "data/viewer/gnss/part-009d166b357a1e29117a6d4c.parquet",
+          "bytes": 373808,
+          "sha256": "be4021d3f2fba827e6d2d916423a007be72df8056fb29e1288b841d253fe8e4c"
+        },
+        {
+          "path": "data/viewer/gnss/part-0f15ae998398c0fc80cbd38d.parquet",
+          "bytes": 179418,
+          "sha256": "aa93a8f62d368d07429c4583a5b4326d9a4873e307985552c0f9d553e187d4ca"
+        },
+        {
+          "path": "data/viewer/gnss/part-0f80df7694b542b00740659d.parquet",
+          "bytes": 186721,
+          "sha256": "a8fc5b42a7bf05f869db088c6db04fb7f21469de970dd58f3465b8278a269238"
+        },
+        {
+          "path": "data/viewer/gnss/part-1170f219091860d4538a7065.parquet",
+          "bytes": 563819,
+          "sha256": "d0f34a668fdb224d26cc830e6a7f229c4a47d9106d383b7dfaba93dbfb351e64"
+        },
+        {
+          "path": "data/viewer/gnss/part-14e4692c75df2a9723279813.parquet",
+          "bytes": 202380,
+          "sha256": "d8398f4b309fa88ab92b691770ad5a7de0a198e074fc20007b5f02a59810138f"
+        },
+        {
+          "path": "data/viewer/gnss/part-18b1c40ad649457813be6331.parquet",
+          "bytes": 193545,
+          "sha256": "f183d1db65f70a86310c734f69f2e8fde7831ef096a238baa681c8c40f3d7a9d"
+        },
+        {
+          "path": "data/viewer/gnss/part-1c736519d992e221133db3f1.parquet",
+          "bytes": 787697,
+          "sha256": "b78539d7c773ae13a1ed3069afdbf54827c12ac5303a7423c93b7019ba44bc4d"
+        },
+        {
+          "path": "data/viewer/gnss/part-1d045f96cfc3e4e1f8f3eb37.parquet",
+          "bytes": 178627,
+          "sha256": "1b2ffbe6210fbd7e1647f8dd28d75a4218296c5952323f1371033d999b34fc5b"
+        },
+        {
+          "path": "data/viewer/gnss/part-1ea1d9f6cebc0feada20ef8f.parquet",
+          "bytes": 3741934,
+          "sha256": "183a619c270397ba90a678526871f1fbac034ee43c88f493d4a715cfd6fe179a"
+        },
+        {
+          "path": "data/viewer/gnss/part-1ea3254875f32100a7ec0026.parquet",
+          "bytes": 188075,
+          "sha256": "ef97ce93221ba1c6daf3ab4082d223e636e33f5a3a11bef6fa1e76af40ebd452"
+        },
+        {
+          "path": "data/viewer/gnss/part-2048e93a3352e6229142aec3.parquet",
+          "bytes": 192998,
+          "sha256": "ff55b6365fdc5a6fadcdd904d0c26fb581195ae77d56bce9d995396959bed6f0"
+        },
+        {
+          "path": "data/viewer/gnss/part-220ffb9730add317c288c710.parquet",
+          "bytes": 198969,
+          "sha256": "37c62d0267d00f122e57706bf991d153af7f57d4ca30b50bc1a43fa5b4c74115"
+        },
+        {
+          "path": "data/viewer/gnss/part-236a4ec0e8fbf55b780de6bf.parquet",
+          "bytes": 259604,
+          "sha256": "a46937f50bfede9930e1273a4d139bca401aed6c732be8a8a7fd12bf54d93732"
+        },
+        {
+          "path": "data/viewer/gnss/part-26e34e7c1ecc062dd13490a9.parquet",
+          "bytes": 199346,
+          "sha256": "4c2659eff061876e0744cb22afec9e2be0b2890d94f7036e8a7dccb2c5db89f8"
+        },
+        {
+          "path": "data/viewer/gnss/part-2a420a72eb5bdd436e778c0a.parquet",
+          "bytes": 192938,
+          "sha256": "df226a500ca0dae30aaff86061850b615af0b9ac06c2bb4d2eed743d66d8446a"
+        },
+        {
+          "path": "data/viewer/gnss/part-2ac02851c59c12a8aece2f12.parquet",
+          "bytes": 426629,
+          "sha256": "d0700c52cf295577c2d2e92e10dbc5a1d86f96a1ccb7054c776bafafed6d4c78"
+        },
+        {
+          "path": "data/viewer/gnss/part-2d0a5725c604d53e302e0344.parquet",
+          "bytes": 178019,
+          "sha256": "2385a3aff5aab92a3982b4e1006a0763b8cce008f816d5bdd0efd23bb5c8679d"
+        },
+        {
+          "path": "data/viewer/gnss/part-30a4e02b56d09e4d8d84e5c9.parquet",
+          "bytes": 190808,
+          "sha256": "6b0683d85b4f09ca6ab75ca102f07e1daa8609a10044a276ed7dd6263018cff9"
+        },
+        {
+          "path": "data/viewer/gnss/part-3217e8632ec712bc370e3ef6.parquet",
+          "bytes": 206576,
+          "sha256": "272fb508ffea5bdf8bdeb74607138e7f34882915684c97e8b4d7b34deee46af1"
+        },
+        {
+          "path": "data/viewer/gnss/part-33cb4d5217e226ef61be8275.parquet",
+          "bytes": 516125,
+          "sha256": "66c5f82bd46c8ba3f3f99a91c4c611216c15dd83e54755006386ff4ec0d9ecf3"
+        },
+        {
+          "path": "data/viewer/gnss/part-34c6b38584b4b7e1545153cf.parquet",
+          "bytes": 4811607,
+          "sha256": "007ea30ba30039594b9efad33a45cae6e1a4882bea4c218aed9ee54999b692cd"
+        },
+        {
+          "path": "data/viewer/gnss/part-3a294334a069e71630b6a598.parquet",
+          "bytes": 196437,
+          "sha256": "99bbddcccf525b165127b0343dcd8db38accb8ba98a173a9a8545f797c1b1e62"
+        },
+        {
+          "path": "data/viewer/gnss/part-3e6c57a503bc7807c18e4c82.parquet",
+          "bytes": 423640,
+          "sha256": "a7ccc3f65906ee3cdd7ec38a0a1be6ad78bae2ba72e533b5cadafc028280fd97"
+        },
+        {
+          "path": "data/viewer/gnss/part-422ab376f990445717409d1b.parquet",
+          "bytes": 405784,
+          "sha256": "bede339a6a45d573165c9c294be02c99093f6a9f18bb1d2e2d0bd4559af81538"
+        },
+        {
+          "path": "data/viewer/gnss/part-4535df5dbb6c411847104c0e.parquet",
+          "bytes": 227761,
+          "sha256": "c0c83c60647461f13a0d8278a6335122ce23f659d0a46456efe18d458c98c294"
+        },
+        {
+          "path": "data/viewer/gnss/part-4685f1ef8a07959f852df1ac.parquet",
+          "bytes": 199830,
+          "sha256": "cef50dd6e6a23123c72e051cc451b81587ca2f989cceb509b3a6f77c7039e519"
+        },
+        {
+          "path": "data/viewer/gnss/part-51a55bd86ca898adee2b9b31.parquet",
+          "bytes": 731306,
+          "sha256": "b735c092fb378320ec9084cf5801b7f0797c692c560632d526547358ea40c3be"
+        },
+        {
+          "path": "data/viewer/gnss/part-52743eff623b75126fefbec7.parquet",
+          "bytes": 219770,
+          "sha256": "d01bffce1bdbf7f834e21aac72779f7df350ca343e6e7f96eddf0ed625fd0d7e"
+        },
+        {
+          "path": "data/viewer/gnss/part-554e95a0376ae18bf3424520.parquet",
+          "bytes": 170188,
+          "sha256": "f9b8baa9caabcbc4b75284ff50ab41e1f148e0390c1d6f00351ccd9eff8c4e64"
+        },
+        {
+          "path": "data/viewer/gnss/part-56126fa6c29089ec758a22e8.parquet",
+          "bytes": 197802,
+          "sha256": "6666a4cd2d44e14c3ffe0ca7e38ca37cf30d47c8ccf7546a9a8a2256809549cd"
+        },
+        {
+          "path": "data/viewer/gnss/part-57f2e199590dbc81ecf9d199.parquet",
+          "bytes": 254617,
+          "sha256": "61afd6e7f11f856586a3008d6c6aa7a6dadec95bd432bbf1bb570e7a69ac3008"
+        },
+        {
+          "path": "data/viewer/gnss/part-585ac76ec6c48475e5d11da2.parquet",
+          "bytes": 590075,
+          "sha256": "4134b56b400a5dad7360ac00aa22cafbdeaf55bab9d9aef5824b407801ee2730"
+        },
+        {
+          "path": "data/viewer/gnss/part-59e6de65b56379b579fdee69.parquet",
+          "bytes": 290018,
+          "sha256": "1fa460cfc1b0babf0a46e853cc4a47f19d03003218a9c3188af49d65b968efc3"
+        },
+        {
+          "path": "data/viewer/gnss/part-5eaab1304976d99a16bf116f.parquet",
+          "bytes": 199514,
+          "sha256": "3780ca4fec15590eda6785ae46a67f5946c6e63e4c0a58f94a7d8879487cf0eb"
+        },
+        {
+          "path": "data/viewer/gnss/part-5ed17c2cc3a8d1f95bbe10b2.parquet",
+          "bytes": 546420,
+          "sha256": "46cc1b6f921c3a84a5b76c9358772eb8d4204ddd9e730b63c1f436c4cf1f5673"
+        },
+        {
+          "path": "data/viewer/gnss/part-62906c1850a89323bacebd64.parquet",
+          "bytes": 277790,
+          "sha256": "f9f34c5e96b9a2446f843b87164bef98c44f969796bc5fb18e03faf406821345"
+        },
+        {
+          "path": "data/viewer/gnss/part-63245d76d9591a9f1d2095b9.parquet",
+          "bytes": 187553,
+          "sha256": "26e61e97c899f58d1d5b1054cfb5763d75a87012cd2a893e11e5e98006ad3ee5"
+        },
+        {
+          "path": "data/viewer/gnss/part-64993b1dd08d202116cd01f3.parquet",
+          "bytes": 228232,
+          "sha256": "7a82c9419a5a6c251206c1aedc3b5193a994b3a8d7b6433a794b335cb356b371"
+        },
+        {
+          "path": "data/viewer/gnss/part-665ae50a47c883b71edebdd3.parquet",
+          "bytes": 196816,
+          "sha256": "2f726399b757c612cdde4485298e69b6e95efa6d461066c03648048dfaad795b"
+        },
+        {
+          "path": "data/viewer/gnss/part-6824dd2747ee1d24721da906.parquet",
+          "bytes": 219536,
+          "sha256": "de35edcf601cc8c27aa0ce272b3e200f4d56145a6d69bf767e852e51c68c9695"
+        },
+        {
+          "path": "data/viewer/gnss/part-6cafec47a103812be6a62d20.parquet",
+          "bytes": 7981422,
+          "sha256": "204a70a0df6332a3a3031729dc804d642a1b1e4828c3eb55414e938f869fc670"
+        },
+        {
+          "path": "data/viewer/gnss/part-6d1542cfd35480981dfc0462.parquet",
+          "bytes": 279838,
+          "sha256": "c4195e20a0c97e39268482d6c7b9da1706cd002ce5ba7781d14b804a06e43ec6"
+        },
+        {
+          "path": "data/viewer/gnss/part-6d8cfc078cfd62fc87ccd82e.parquet",
+          "bytes": 299088,
+          "sha256": "dab4fe1c4084462a68d3dd1a28416d5a6198be857c822932dbd47f87cf4b6ba9"
+        },
+        {
+          "path": "data/viewer/gnss/part-707674d3bf4f33dac5d837d6.parquet",
+          "bytes": 224468,
+          "sha256": "4eeb3525b6917261145b1914908fb1764fa967b28af9834ce38ca86aac4e3575"
+        },
+        {
+          "path": "data/viewer/gnss/part-72918c9f32061efcf8a56c50.parquet",
+          "bytes": 199510,
+          "sha256": "aaf6311d4341a866dc908eadf7ffef9928bb7d29de2aeafb14bad454897ce285"
+        },
+        {
+          "path": "data/viewer/gnss/part-74602063907752105ad69157.parquet",
+          "bytes": 464856,
+          "sha256": "2ae15ae9f5f2f9794da030c5f6cd0dd5bd0eaff770f89d2bd90a7dd6d048e038"
+        },
+        {
+          "path": "data/viewer/gnss/part-75c9b9605cb6862bd49a8ef1.parquet",
+          "bytes": 244179,
+          "sha256": "68f4c472932706a92c28f8c1a3522017d30e199c37b1fec3fad575e4bbf88f3b"
+        },
+        {
+          "path": "data/viewer/gnss/part-76af08fa0e39b20895fa40fd.parquet",
+          "bytes": 6057112,
+          "sha256": "c09d2f084bc9e631f9de0590693053638e9d8d863b636aaffb110937d63ef987"
+        },
+        {
+          "path": "data/viewer/gnss/part-78de0f7ba718ca5090efc9d6.parquet",
+          "bytes": 412683,
+          "sha256": "7b9dfb6ab86e57e23434aed1230f584687b2fec151e6f708ad152a2052b79c97"
+        },
+        {
+          "path": "data/viewer/gnss/part-79c9d407cfa25d43bffb5128.parquet",
+          "bytes": 6741596,
+          "sha256": "11b445cda0747287ba3a94262b6443f05a169fe64472edaf358fbd3d8902d943"
+        },
+        {
+          "path": "data/viewer/gnss/part-812204a0cb9a59df1c120041.parquet",
+          "bytes": 292906,
+          "sha256": "273f3399fb09e90dce9ea336b4a8b1af560049c874ae4cd5c99ab38de504bc92"
+        },
+        {
+          "path": "data/viewer/gnss/part-81678b0769ca82b8823431f0.parquet",
+          "bytes": 239781,
+          "sha256": "275d46151d963c626c60d326b82013d816b453a7d2562bee9c81dda438ae32f4"
+        },
+        {
+          "path": "data/viewer/gnss/part-81e71201cc1465a95d4abc91.parquet",
+          "bytes": 206151,
+          "sha256": "6c74b3997ba4508f0826d009173da40341579ffa0641c62419eec1a94c9b1cfc"
+        },
+        {
+          "path": "data/viewer/gnss/part-840ab7e719f2b3835a0b057e.parquet",
+          "bytes": 7062107,
+          "sha256": "ea6c84af6883cc1691ecb944f4a639b254ba8e999f484e67648422f2d6a39eda"
+        },
+        {
+          "path": "data/viewer/gnss/part-90cfe776d932bcbb7996ce5d.parquet",
+          "bytes": 195740,
+          "sha256": "5cfe0d8cc9c3ad56d35273a6a7c89da3a9793aba9ca2855e8e50e80f244f9243"
+        },
+        {
+          "path": "data/viewer/gnss/part-9324ee4f31292ca0fc1defed.parquet",
+          "bytes": 296624,
+          "sha256": "7f0dea11f22fca17c079beba635177faa4907fe9ba8a121bff7970ce22024bf2"
+        },
+        {
+          "path": "data/viewer/gnss/part-9680e8ac8229e6968fce773a.parquet",
+          "bytes": 373297,
+          "sha256": "2b18feed06b88c6d7a32054dc0b77757f616d42f7762e79bc84c1ceae1ff6698"
+        },
+        {
+          "path": "data/viewer/gnss/part-9f8138f6c6816a3c977ec5af.parquet",
+          "bytes": 216986,
+          "sha256": "9561901323bd36c6f2db022f2053ece5b7d5cbef5d97f2dfda14bc9c18a4c960"
+        },
+        {
+          "path": "data/viewer/gnss/part-a0d6854801d37c028a5111ac.parquet",
+          "bytes": 432067,
+          "sha256": "0d72c70fd147ffd37bd36f377863830710a3b35790090ff6b431029c1d97f5c5"
+        },
+        {
+          "path": "data/viewer/gnss/part-a692c4b3c9debf236aa5f3cc.parquet",
+          "bytes": 308446,
+          "sha256": "50c16cc8c82ff47e921236f16a6c4df04aebc2cabdf3427e19648edc17b56827"
+        },
+        {
+          "path": "data/viewer/gnss/part-ab1f0df018add1099588ef00.parquet",
+          "bytes": 222556,
+          "sha256": "b0680c84679896d6793ac4ef73029044643525ce4b75186fcec225b249d25104"
+        },
+        {
+          "path": "data/viewer/gnss/part-adf2819af7a08096313f7595.parquet",
+          "bytes": 177827,
+          "sha256": "6402ea348ff0290bb6190cd362228c8c151ba822287dbef8ce83ff104ca305c9"
+        },
+        {
+          "path": "data/viewer/gnss/part-b0a61ab657b34626f01a7e66.parquet",
+          "bytes": 1915894,
+          "sha256": "9e24de4a63a0d41843110e58c6728a263b93d3f01cc21294f1c3f3acb10ce31e"
+        },
+        {
+          "path": "data/viewer/gnss/part-b5d0c4cb4812624997739424.parquet",
+          "bytes": 245405,
+          "sha256": "79beb90ef23c9589a5170a1bf8bacf6154abbefe8b0640ad6863f4cb05bfe620"
+        },
+        {
+          "path": "data/viewer/gnss/part-bdfc2ebe2b9bffdd03b3bf9b.parquet",
+          "bytes": 359406,
+          "sha256": "59107f2572f2141e75dc4a9bebd7d8a4e32838879d560ec2679095524941e7a7"
+        },
+        {
+          "path": "data/viewer/gnss/part-bf424ca323aa61142f7d931c.parquet",
+          "bytes": 519406,
+          "sha256": "9e549b90b608626c1ca032a6fbffddb9d67aa3624a76f2c2593907cbce632835"
+        },
+        {
+          "path": "data/viewer/gnss/part-c454fa7b60c5a3d7f6315a5d.parquet",
+          "bytes": 246387,
+          "sha256": "b1a3ec45c04336ef2ad812db584a1fd9fb0d5d0a811b4f9fa5c3aae738632d8b"
+        },
+        {
+          "path": "data/viewer/gnss/part-c8bbb57848ded43f44fb8f9c.parquet",
+          "bytes": 191000,
+          "sha256": "70c3d231e9156e1deb3a276608e9c03cb30b928e63de5d0fdf4c20b3907662f9"
+        },
+        {
+          "path": "data/viewer/gnss/part-c9a966a0518cbe978f921680.parquet",
+          "bytes": 2531334,
+          "sha256": "9e1d1b5fb7ce5c4add4788e5a83d3042f74248b984672e173f21238cefaa14bd"
+        },
+        {
+          "path": "data/viewer/gnss/part-cc9231c5770cccde72373803.parquet",
+          "bytes": 2151203,
+          "sha256": "18e9839b3e11e43cc01d68d350e2f091a13cac3426376bde56ccf4bc86253880"
+        },
+        {
+          "path": "data/viewer/gnss/part-d0dc525a382d7c395929b3ec.parquet",
+          "bytes": 2521001,
+          "sha256": "026c9a093417f44bb5fb14d0f28c50057eac1148775dc034a66b3e52276ecea3"
+        },
+        {
+          "path": "data/viewer/gnss/part-d19230345e4754e2839f54cf.parquet",
+          "bytes": 182161,
+          "sha256": "dbe9fda6fb98e149f6a8044a7d81318146de5f371497ec5057799415611cf046"
+        },
+        {
+          "path": "data/viewer/gnss/part-d77d598e8c730523a15cbbc8.parquet",
+          "bytes": 1606123,
+          "sha256": "91ead345aef8a44f2713d14c47c617dfc4435bf6ac7b7ae7db3c075b7e3b8037"
+        },
+        {
+          "path": "data/viewer/gnss/part-d77e7ddd8a37581556914ee5.parquet",
+          "bytes": 252724,
+          "sha256": "f2076b5613f2b0754249766ca9fdc5709e28db3eacd4da560ef3ce577e26d60c"
+        },
+        {
+          "path": "data/viewer/gnss/part-d9dfcc71289c9ff353707bca.parquet",
+          "bytes": 162712,
+          "sha256": "fac2f616a92c803f707145c9fdfa9e2223c927b00b8f266a3d9b4a7f55a49cad"
+        },
+        {
+          "path": "data/viewer/gnss/part-db5dc0dec99a72cfb8f50977.parquet",
+          "bytes": 194905,
+          "sha256": "deb4630d44293c5c39c5ff4f3bc05f5e320e7ef38d1e0b39b75a002cbadaf320"
+        },
+        {
+          "path": "data/viewer/gnss/part-e22d5838ff2448d92a4b46ad.parquet",
+          "bytes": 205512,
+          "sha256": "584273adfe9574ca492fcceee1cf9686af7ff72d3646f7376f318cb98eebfdd4"
+        },
+        {
+          "path": "data/viewer/gnss/part-e3ae471a835f9c8c904d81e9.parquet",
+          "bytes": 390481,
+          "sha256": "4d453598bc6b59fec73cbf64f53c4f888276cdf8d99e6ea3fe8d942c435b7f31"
+        },
+        {
+          "path": "data/viewer/gnss/part-e71470025d4d1a4e1444e5a8.parquet",
+          "bytes": 427480,
+          "sha256": "bd141016c4b36bb61a41dea468b7961ec5f658317af074519997787f6b373b93"
+        },
+        {
+          "path": "data/viewer/gnss/part-e753a443e32ee1a01e94ce82.parquet",
+          "bytes": 179374,
+          "sha256": "cf6fb5997dd80929fe654a51b469fad1a0209b39a5d65c733b2bd3bfe88e7515"
+        },
+        {
+          "path": "data/viewer/gnss/part-e7816f8b2fea99e8e5b30a01.parquet",
+          "bytes": 479172,
+          "sha256": "8cdc3844f3656474320b370fe795af5f3af703f9164234d5143b5cd7371f6a8a"
+        },
+        {
+          "path": "data/viewer/gnss/part-e82386e0f8581383163f6e60.parquet",
+          "bytes": 168490,
+          "sha256": "fe5f9419dd0fde620537e9a71b140bd1b274cfaff36ecef5dfc4f9d4fecc50cf"
+        },
+        {
+          "path": "data/viewer/gnss/part-ead4273b0892ff5a3711bb26.parquet",
+          "bytes": 218952,
+          "sha256": "234229dec804308afda9a53efcde80f263ea2d89c8330e7c5ff406e4fe326e58"
+        },
+        {
+          "path": "data/viewer/gnss/part-ec918db761263c29b3c140a8.parquet",
+          "bytes": 168199,
+          "sha256": "0ade5a1dbc7e561debbb7e644493e4ae60534fd3d808b26b3ff075af4b2fc147"
+        },
+        {
+          "path": "data/viewer/gnss/part-edff501ce8e31c2b6ec04292.parquet",
+          "bytes": 11869287,
+          "sha256": "a2ed49cd2ece0952baa1b280b0d9d3af0539f68fea5d1f5869c7d3c7bcebf6cb"
+        },
+        {
+          "path": "data/viewer/gnss/part-f62f574bbe87b31ab99b9d0e.parquet",
+          "bytes": 191540,
+          "sha256": "86fe8352611e4df520062ec5d3675a813ae4e5c04d24b552934317f55dea4253"
+        },
+        {
+          "path": "data/viewer/gnss/part-f66e925cb3b7224d82972ae1.parquet",
+          "bytes": 206959,
+          "sha256": "99cf974e6e2d80a6bda589ebbd49a7a2d660fcd70da4194ecd0f59ad763457ed"
+        },
+        {
+          "path": "data/viewer/gnss/part-f915467b31fe266edba00018.parquet",
+          "bytes": 2351496,
+          "sha256": "9db5b5dfd3f1582c00eb89b6f3bc5c5aab36d5ea3449160a822a326fc7103d6b"
+        },
+        {
+          "path": "data/viewer/gnss/part-f93a5b57126b3937adcc720e.parquet",
+          "bytes": 306726,
+          "sha256": "3297bf77f4cbe0115f1741b417acbca70c1b0208db5f3eeeeff3983b96ea9443"
+        },
+        {
+          "path": "data/viewer/gnss/part-f962e3397322ad8ff4ccf84c.parquet",
+          "bytes": 182716,
+          "sha256": "cf2a262d83dd810aeeebf564ce62cf27f6b26b2b0fb7483bbb8aafb5da756c41"
+        },
+        {
+          "path": "data/viewer/gnss/part-fa12925bd55f0c61720f855f.parquet",
+          "bytes": 6620223,
+          "sha256": "346a0e3baceb4ff27bf8943ec5ffe9d5b6bfb295d090118ac9aff60d5bb9ea6d"
+        },
+        {
+          "path": "data/viewer/gnss/part-fa4b9e46b0b9b0835890fc6f.parquet",
+          "bytes": 699176,
+          "sha256": "2792d0cd127c5e9dc1c51563658dfbb910e9a2469c8a4841e0f26aad185569f1"
+        },
+        {
+          "path": "data/viewer/gnss/part-fc451d7359f86dcad37a5919.parquet",
+          "bytes": 182478,
+          "sha256": "6f52171f4f1b65c66fd02b7e5c623a146d2eb0af13e2c4299e20a94eb87b2c2f"
+        },
+        {
+          "path": "data/viewer/gnss/part-fc569893fa0012a3805230d7.parquet",
+          "bytes": 198837,
+          "sha256": "7938c8633e04f85902054b243b0129a57cb42a4ccd329e6382d84b6c211938cc"
+        },
+        {
+          "path": "data/viewer/gnss/part-fcf4fceb3c21f9704bfd2e15.parquet",
+          "bytes": 191334,
+          "sha256": "86c02400b8a2b05e4afd9c592d9876c343d75b2d73a9c5f773cf3fa537cadd9b"
+        }
+      ]
+    }
+  },
+  "occupied_cells": 5551,
+  "mapped_position_rows": 19001584,
+  "included_invalid_or_missing_validity_rows": 3701028,
+  "density_sha256": "dcbbf14813e52dfc1b804d1f1f82eee3578c1141a421d02d59665217a1292f0e"
+}

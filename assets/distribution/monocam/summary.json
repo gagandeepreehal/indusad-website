@@ -1,0 +1,711 @@
+{
+  "dataset": "gagandeepreehal/indus-ad-monocam",
+  "revision": "aa76b715d760015ff5ad027e417abd928164be49",
+  "multicam_method_revision": "6ecd8e919cdc6231df2d7cb03f221f91261ddf39",
+  "coverage": {
+    "recordings": 96,
+    "camera_frames": 105692,
+    "sampled_frames": 10608,
+    "gnss_rows": 528492,
+    "gnss_recordings": 96,
+    "gnss_windows": 1110,
+    "windows_with_weather": 1109,
+    "valid_position_rows": 345555,
+    "recordings_with_valid_positions": 84,
+    "coverage_cells_with_at_least_three_recordings": 16,
+    "osm": {
+      "source": "https://download.openstreetmap.fr/extracts/asia/india/karnataka-latest.osm.pbf",
+      "osm_base": "2026-12-03T00:33:44Z",
+      "sha256": "377654ea8ee4956138d5a8dee1554815b03ecb95b925aec1b884029883f52a47",
+      "ways": 271795
+    }
+  },
+  "duration": [
+    {
+      "category": "Under 1 min",
+      "count": 74,
+      "fraction": 0.7708333333333334,
+      "hours": 0.6243613977444444,
+      "duration_fraction": 0.2128585178735413
+    },
+    {
+      "category": "1 to <2 min",
+      "count": 8,
+      "fraction": 0.08333333333333333,
+      "hours": 0.1639166289188889,
+      "duration_fraction": 0.05588278008946206
+    },
+    {
+      "category": "2 to <5 min",
+      "count": 4,
+      "fraction": 0.041666666666666664,
+      "hours": 0.26230555469055555,
+      "duration_fraction": 0.08942572651533787
+    },
+    {
+      "category": "5 to <10 min",
+      "count": 4,
+      "fraction": 0.041666666666666664,
+      "hours": 0.44208335002777777,
+      "duration_fraction": 0.15071592671076542
+    },
+    {
+      "category": "10 min or more",
+      "count": 6,
+      "fraction": 0.0625,
+      "hours": 1.4405555864758335,
+      "duration_fraction": 0.49111704881089335
+    }
+  ],
+  "indexed_camera_hours": 2.9332225178575,
+  "camera_cadence": {
+    "intervals": 105596,
+    "nonpositive_intervals": 0,
+    "p5_interval_ms": 100.0,
+    "p50_interval_ms": 100.0,
+    "p95_interval_ms": 100.0,
+    "p99_interval_ms": 133.333334
+  },
+  "weather": [
+    {
+      "category": "clear",
+      "count": 6337,
+      "fraction": 0.5973793363499246,
+      "recordings": 95,
+      "mean_confidence": 0.6025615570432139,
+      "uncertain_frames": 1442
+    },
+    {
+      "category": "fog_haze",
+      "count": 1855,
+      "fraction": 0.17486802413273,
+      "recordings": 69,
+      "mean_confidence": 0.47245617733008133,
+      "uncertain_frames": 953
+    },
+    {
+      "category": "low_light_night",
+      "count": 533,
+      "fraction": 0.05024509803921569,
+      "recordings": 7,
+      "mean_confidence": 0.511839800184037,
+      "uncertain_frames": 229
+    },
+    {
+      "category": "overcast",
+      "count": 1549,
+      "fraction": 0.14602187028657618,
+      "recordings": 41,
+      "mean_confidence": 0.4773338075950886,
+      "uncertain_frames": 757
+    },
+    {
+      "category": "rain_wet_road",
+      "count": 12,
+      "fraction": 0.0011312217194570137,
+      "recordings": 7,
+      "mean_confidence": 0.3591547931234042,
+      "uncertain_frames": 10
+    },
+    {
+      "category": "uncertain_mixed",
+      "count": 322,
+      "fraction": 0.03035444947209653,
+      "recordings": 58,
+      "mean_confidence": 0.39008140545454084,
+      "uncertain_frames": 245
+    }
+  ],
+  "lane_markings": [
+    {
+      "category": "0%",
+      "count": 5317,
+      "fraction": 0.5012254901960784
+    },
+    {
+      "category": "Over 0 to 0.5%",
+      "count": 2269,
+      "fraction": 0.21389517345399697
+    },
+    {
+      "category": "Over 0.5 to 1%",
+      "count": 1776,
+      "fraction": 0.167420814479638
+    },
+    {
+      "category": "Over 1 to 3%",
+      "count": 1204,
+      "fraction": 0.11349924585218703
+    },
+    {
+      "category": "Over 3 to 5%",
+      "count": 17,
+      "fraction": 0.0016025641025641025
+    },
+    {
+      "category": "Over 5%",
+      "count": 25,
+      "fraction": 0.002356711915535445
+    }
+  ],
+  "time_of_day": [
+    {
+      "category": "overnight",
+      "count": 0,
+      "fraction": 0.0
+    },
+    {
+      "category": "morning",
+      "count": 523,
+      "fraction": 0.4711711711711712
+    },
+    {
+      "category": "afternoon",
+      "count": 533,
+      "fraction": 0.48018018018018016
+    },
+    {
+      "category": "evening",
+      "count": 54,
+      "fraction": 0.04864864864864865
+    },
+    {
+      "category": "night",
+      "count": 0,
+      "fraction": 0.0
+    }
+  ],
+  "vehicle_motion": [
+    {
+      "category": "cruising",
+      "count": 294,
+      "fraction": 0.2648648648648649
+    },
+    {
+      "category": "unknown_motion",
+      "count": 503,
+      "fraction": 0.45315315315315313
+    },
+    {
+      "category": "accelerating",
+      "count": 132,
+      "fraction": 0.11891891891891893
+    },
+    {
+      "category": "slowing_down",
+      "count": 154,
+      "fraction": 0.13873873873873874
+    },
+    {
+      "category": "stopping",
+      "count": 7,
+      "fraction": 0.006306306306306306
+    },
+    {
+      "category": "starting",
+      "count": 8,
+      "fraction": 0.007207207207207207
+    },
+    {
+      "category": "other_motion",
+      "count": 5,
+      "fraction": 0.0045045045045045045
+    },
+    {
+      "category": "stopped",
+      "count": 6,
+      "fraction": 0.005405405405405406
+    },
+    {
+      "category": "turn_right",
+      "count": 1,
+      "fraction": 0.0009009009009009009
+    }
+  ],
+  "speed": [
+    {
+      "category": "15_30_kmh",
+      "count": 466,
+      "fraction": 0.4198198198198198
+    },
+    {
+      "category": "30_50_kmh",
+      "count": 73,
+      "fraction": 0.06576576576576576
+    },
+    {
+      "category": "5_15_kmh",
+      "count": 178,
+      "fraction": 0.16036036036036036
+    },
+    {
+      "category": "unknown",
+      "count": 309,
+      "fraction": 0.27837837837837837
+    },
+    {
+      "category": "0_5_kmh",
+      "count": 10,
+      "fraction": 0.009009009009009009
+    },
+    {
+      "category": "stopped",
+      "count": 11,
+      "fraction": 0.00990990990990991
+    },
+    {
+      "category": "over_50_kmh",
+      "count": 63,
+      "fraction": 0.05675675675675676
+    }
+  ],
+  "gnss_quality": [
+    {
+      "category": "good",
+      "count": 773,
+      "fraction": 0.6963963963963964
+    },
+    {
+      "category": "unknown",
+      "count": 309,
+      "fraction": 0.27837837837837837
+    },
+    {
+      "category": "degraded",
+      "count": 24,
+      "fraction": 0.021621621621621623
+    },
+    {
+      "category": "poor",
+      "count": 4,
+      "fraction": 0.0036036036036036037
+    }
+  ],
+  "road_type": [
+    {
+      "category": "high_capacity",
+      "count": 75,
+      "fraction": 0.06756756756756757
+    },
+    {
+      "category": "arterial",
+      "count": 4,
+      "fraction": 0.0036036036036036037
+    },
+    {
+      "category": "collector",
+      "count": 368,
+      "fraction": 0.33153153153153153
+    },
+    {
+      "category": "local",
+      "count": 348,
+      "fraction": 0.31351351351351353
+    },
+    {
+      "category": "other_road",
+      "count": 0,
+      "fraction": 0.0
+    },
+    {
+      "category": "mixed",
+      "count": 6,
+      "fraction": 0.005405405405405406
+    },
+    {
+      "category": "unmatched",
+      "count": 309,
+      "fraction": 0.27837837837837837
+    }
+  ],
+  "anomaly_flags": {
+    "acceleration_spike_candidate": 2
+  },
+  "movable_types": [
+    {
+      "class_id": 52,
+      "class_name": "Bicycle",
+      "valid_frames": 10608,
+      "present_frames": 1940,
+      "presence_rate": 0.18288084464555052,
+      "present_at_0_05_percent": 1004,
+      "present_at_0_1_percent": 722,
+      "present_at_0_5_percent": 198,
+      "present_at_1_percent": 71,
+      "mean_image_fraction": 0.00032880979627877567,
+      "movable_pixel_share": 0.01402393359450495
+    },
+    {
+      "class_id": 20,
+      "class_name": "Bicyclist",
+      "valid_frames": 10608,
+      "present_frames": 1445,
+      "presence_rate": 0.1362179487179487,
+      "present_at_0_05_percent": 665,
+      "present_at_0_1_percent": 469,
+      "present_at_0_5_percent": 121,
+      "present_at_1_percent": 52,
+      "mean_image_fraction": 0.00022435201885687305,
+      "movable_pixel_share": 0.009568747190166973
+    },
+    {
+      "class_id": 0,
+      "class_name": "Bird",
+      "valid_frames": 10608,
+      "present_frames": 238,
+      "presence_rate": 0.022435897435897436,
+      "present_at_0_05_percent": 38,
+      "present_at_0_1_percent": 15,
+      "present_at_0_5_percent": 0,
+      "present_at_1_percent": 0,
+      "mean_image_fraction": 7.183572988631e-06,
+      "movable_pixel_share": 0.00030638366527993674
+    },
+    {
+      "class_id": 53,
+      "class_name": "Boat",
+      "valid_frames": 10608,
+      "present_frames": 4,
+      "presence_rate": 0.0003770739064856712,
+      "present_at_0_05_percent": 4,
+      "present_at_0_1_percent": 4,
+      "present_at_0_5_percent": 3,
+      "present_at_1_percent": 2,
+      "mean_image_fraction": 6.594701812249295e-06,
+      "movable_pixel_share": 0.00028126795897569576
+    },
+    {
+      "class_id": 54,
+      "class_name": "Bus",
+      "valid_frames": 10608,
+      "present_frames": 2460,
+      "presence_rate": 0.2319004524886878,
+      "present_at_0_05_percent": 1149,
+      "present_at_0_1_percent": 820,
+      "present_at_0_5_percent": 315,
+      "present_at_1_percent": 230,
+      "mean_image_fraction": 0.0017588517430621505,
+      "movable_pixel_share": 0.07501607411468429
+    },
+    {
+      "class_id": 55,
+      "class_name": "Car",
+      "valid_frames": 10608,
+      "present_frames": 7131,
+      "presence_rate": 0.6722285067873304,
+      "present_at_0_05_percent": 5537,
+      "present_at_0_1_percent": 4707,
+      "present_at_0_5_percent": 2855,
+      "present_at_1_percent": 1840,
+      "mean_image_fraction": 0.007834724486894647,
+      "movable_pixel_share": 0.3341556643960143
+    },
+    {
+      "class_id": 56,
+      "class_name": "Caravan",
+      "valid_frames": 10608,
+      "present_frames": 2,
+      "presence_rate": 0.0001885369532428356,
+      "present_at_0_05_percent": 0,
+      "present_at_0_1_percent": 0,
+      "present_at_0_5_percent": 0,
+      "present_at_1_percent": 0,
+      "mean_image_fraction": 1.3297419727088193e-08,
+      "movable_pixel_share": 5.671428690428654e-07
+    },
+    {
+      "class_id": 1,
+      "class_name": "Ground Animal",
+      "valid_frames": 10608,
+      "present_frames": 535,
+      "presence_rate": 0.05043363499245852,
+      "present_at_0_05_percent": 290,
+      "present_at_0_1_percent": 228,
+      "present_at_0_5_percent": 72,
+      "present_at_1_percent": 42,
+      "mean_image_fraction": 0.0001486650498177842,
+      "movable_pixel_share": 0.0063406528943582815
+    },
+    {
+      "class_id": 57,
+      "class_name": "Motorcycle",
+      "valid_frames": 10608,
+      "present_frames": 4916,
+      "presence_rate": 0.4634238310708899,
+      "present_at_0_05_percent": 3451,
+      "present_at_0_1_percent": 2921,
+      "present_at_0_5_percent": 1352,
+      "present_at_1_percent": 699,
+      "mean_image_fraction": 0.0021904159187498143,
+      "movable_pixel_share": 0.09342254317401788
+    },
+    {
+      "class_id": 21,
+      "class_name": "Motorcyclist",
+      "valid_frames": 10608,
+      "present_frames": 3859,
+      "presence_rate": 0.36378205128205127,
+      "present_at_0_05_percent": 2438,
+      "present_at_0_1_percent": 1819,
+      "present_at_0_5_percent": 583,
+      "present_at_1_percent": 276,
+      "mean_image_fraction": 0.0010422436715718099,
+      "movable_pixel_share": 0.04445231317568125
+    },
+    {
+      "class_id": 58,
+      "class_name": "On Rails",
+      "valid_frames": 10608,
+      "present_frames": 1,
+      "presence_rate": 9.42684766214178e-05,
+      "present_at_0_05_percent": 1,
+      "present_at_0_1_percent": 1,
+      "present_at_0_5_percent": 0,
+      "present_at_1_percent": 0,
+      "mean_image_fraction": 2.0120017930056174e-07,
+      "movable_pixel_share": 8.581307447790598e-06
+    },
+    {
+      "class_id": 22,
+      "class_name": "Other Rider",
+      "valid_frames": 10608,
+      "present_frames": 152,
+      "presence_rate": 0.014328808446455505,
+      "present_at_0_05_percent": 64,
+      "present_at_0_1_percent": 44,
+      "present_at_0_5_percent": 10,
+      "present_at_1_percent": 5,
+      "mean_image_fraction": 2.180183553539429e-05,
+      "movable_pixel_share": 0.0009298612670513779
+    },
+    {
+      "class_id": 59,
+      "class_name": "Other Vehicle",
+      "valid_frames": 10608,
+      "present_frames": 3352,
+      "presence_rate": 0.31598793363499245,
+      "present_at_0_05_percent": 2315,
+      "present_at_0_1_percent": 1995,
+      "present_at_0_5_percent": 949,
+      "present_at_1_percent": 587,
+      "mean_image_fraction": 0.002288964322308999,
+      "movable_pixel_share": 0.09762569126449248
+    },
+    {
+      "class_id": 19,
+      "class_name": "Person",
+      "valid_frames": 10608,
+      "present_frames": 5923,
+      "presence_rate": 0.5583521870286576,
+      "present_at_0_05_percent": 3732,
+      "present_at_0_1_percent": 2802,
+      "present_at_0_5_percent": 769,
+      "present_at_1_percent": 337,
+      "mean_image_fraction": 0.0014350755325164644,
+      "movable_pixel_share": 0.06120682594884354
+    },
+    {
+      "class_id": 60,
+      "class_name": "Trailer",
+      "valid_frames": 10608,
+      "present_frames": 11,
+      "presence_rate": 0.0010369532428355958,
+      "present_at_0_05_percent": 2,
+      "present_at_0_1_percent": 2,
+      "present_at_0_5_percent": 1,
+      "present_at_1_percent": 1,
+      "mean_image_fraction": 1.1602510337377552e-06,
+      "movable_pixel_share": 4.9485397437181816e-05
+    },
+    {
+      "class_id": 61,
+      "class_name": "Truck",
+      "valid_frames": 10608,
+      "present_frames": 3088,
+      "presence_rate": 0.2911010558069382,
+      "present_at_0_05_percent": 2047,
+      "present_at_0_1_percent": 1762,
+      "present_at_0_5_percent": 1136,
+      "present_at_1_percent": 838,
+      "mean_image_fraction": 0.006042899945594344,
+      "movable_pixel_share": 0.25773328080347974
+    },
+    {
+      "class_id": 62,
+      "class_name": "Wheeled Slow",
+      "valid_frames": 10608,
+      "present_frames": 466,
+      "presence_rate": 0.04392911010558069,
+      "present_at_0_05_percent": 236,
+      "present_at_0_1_percent": 189,
+      "present_at_0_5_percent": 69,
+      "present_at_1_percent": 35,
+      "mean_image_fraction": 0.00011437417591747838,
+      "movable_pixel_share": 0.004878126704695382
+    }
+  ],
+  "motion_by_weather": [
+    {
+      "motion": "accelerating",
+      "weather": "clear",
+      "windows": 85,
+      "recordings": 46
+    },
+    {
+      "motion": "accelerating",
+      "weather": "fog_haze",
+      "windows": 13,
+      "recordings": 8
+    },
+    {
+      "motion": "accelerating",
+      "weather": "overcast",
+      "windows": 30,
+      "recordings": 7
+    },
+    {
+      "motion": "cruising",
+      "weather": "clear",
+      "windows": 195,
+      "recordings": 56
+    },
+    {
+      "motion": "cruising",
+      "weather": "fog_haze",
+      "windows": 33,
+      "recordings": 11
+    },
+    {
+      "motion": "cruising",
+      "weather": "overcast",
+      "windows": 52,
+      "recordings": 8
+    },
+    {
+      "motion": "other_motion",
+      "weather": "overcast",
+      "windows": 4,
+      "recordings": 3
+    },
+    {
+      "motion": "slowing_down",
+      "weather": "clear",
+      "windows": 101,
+      "recordings": 46
+    },
+    {
+      "motion": "slowing_down",
+      "weather": "fog_haze",
+      "windows": 15,
+      "recordings": 8
+    },
+    {
+      "motion": "slowing_down",
+      "weather": "overcast",
+      "windows": 32,
+      "recordings": 6
+    },
+    {
+      "motion": "starting",
+      "weather": "overcast",
+      "windows": 3,
+      "recordings": 3
+    },
+    {
+      "motion": "stopped",
+      "weather": "clear",
+      "windows": 3,
+      "recordings": 3
+    },
+    {
+      "motion": "stopping",
+      "weather": "clear",
+      "windows": 5,
+      "recordings": 4
+    },
+    {
+      "motion": "unknown_motion",
+      "weather": "clear",
+      "windows": 326,
+      "recordings": 77
+    },
+    {
+      "motion": "unknown_motion",
+      "weather": "fog_haze",
+      "windows": 113,
+      "recordings": 18
+    },
+    {
+      "motion": "unknown_motion",
+      "weather": "overcast",
+      "windows": 20,
+      "recordings": 7
+    },
+    {
+      "motion": "unknown_motion",
+      "weather": "uncertain_mixed",
+      "windows": 8,
+      "recordings": 5
+    }
+  ],
+  "gnss_by_image_quality": [
+    {
+      "gnss_quality": "degraded",
+      "image_quality": "nominal",
+      "windows": 22,
+      "recordings": 13
+    },
+    {
+      "gnss_quality": "good",
+      "image_quality": "nominal",
+      "windows": 748,
+      "recordings": 83
+    },
+    {
+      "gnss_quality": "poor",
+      "image_quality": "nominal",
+      "windows": 4,
+      "recordings": 3
+    },
+    {
+      "gnss_quality": "unknown",
+      "image_quality": "nominal",
+      "windows": 289,
+      "recordings": 28
+    }
+  ],
+  "published_sidecars": {
+    "traffic_and_stops": {
+      "front_density_counts": {
+        "heavy": 870,
+        "light": 3600,
+        "minimal": 4468,
+        "moderate": 1670
+      },
+      "gnss_rows": 528492,
+      "recordings": 96,
+      "recordings_with_candidates": 0,
+      "recordings_with_stop_candidates": 8,
+      "recordings_with_supported_speed": 84,
+      "stop_candidates": 12,
+      "sudden_stop_candidates": 0,
+      "supported_speed_hours": 1.924931,
+      "traffic_density_counts": {
+        "heavy": 870,
+        "light": 3600,
+        "minimal": 4468,
+        "moderate": 1670
+      },
+      "traffic_recordings": 96
+    },
+    "obstacle_coverage": {
+      "frames": 10608,
+      "revision": "5b08bf6f33c17fbaac065afffed5f2484137dca7",
+      "mean_pct_of_image_by_estimated_distance": {
+        "under_10m": 0.783139,
+        "10_to_under_25m": 1.07324,
+        "25m_or_more": 0.614857
+      }
+    }
+  }
+}
